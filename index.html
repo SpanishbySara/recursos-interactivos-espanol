@@ -22,9 +22,10 @@ header p{margin:.6em 0 0;font-weight:800;color:var(--mute);font-size:clamp(17px,
 .unit:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
 .count{margin-top:auto;font-weight:800;color:var(--mute)}
 .open{max-width:900px;margin:0 auto}
-.back{display:inline-flex;align-items:center;gap:8px;font:800 18px/1 Nunito,sans-serif;min-height:48px;padding:0 20px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
-.back:hover{background:#fff1b8}
-.back:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 20px/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .open .unit{margin-top:20px;cursor:default;min-height:0;padding:clamp(22px,3vw,36px)}
 .open .unit h2{font-size:clamp(34px,5vw,56px)}
 .open .games{margin-top:10px;gap:12px}
@@ -37,7 +38,7 @@ header p{margin:.6em 0 0;font-weight:800;color:var(--mute);font-size:clamp(17px,
 .games a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--col);border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:800;font-size:19px;transition:transform .12s}
 .games a:hover,.games a:focus-visible{transform:translateY(-3px)}
 .games a:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-.games .ic{font-family:var(--emo);font-size:26px;line-height:1}
+.games .ic{font-family:var(--emo);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
 .soon{margin-top:auto;color:var(--mute);font-weight:800}
 footer{max-width:1200px;margin:56px auto 0;padding-top:24px;border-top:4px dashed rgba(29,26,22,.25);text-align:center;color:var(--mute);font-weight:800}
 footer p{margin:.3em 0}
@@ -111,7 +112,7 @@ const show = () => {
   const u = m && unidades.find(x => x.numero === +m[1] && x.juegos.length);
   grid.hidden = !!u; open.hidden = !u; open.textContent = "";
   if (!u) return;
-  const back = el("a", "back", "← Todas las unidades"); back.href = "#";
+  const back = el("a", "back"); back.append(el("span", "arr", "←"), document.createTextNode("Todas las unidades")); back.href = "#";
   back.onclick = e => { e.preventDefault(); history.pushState(null, "", location.pathname); show(); };
   const card = el("section", "unit"); card.style.setProperty("--col", color(u));
   card.append(el("span", "num", "Unidad " + u.numero), el("h2", null, u.titulo || "Unidad " + u.numero));

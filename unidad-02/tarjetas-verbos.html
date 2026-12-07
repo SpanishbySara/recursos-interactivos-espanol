@@ -159,7 +159,7 @@ const html=c=>{const v=c.v,[kl,kc]=K[c.t];let body,a;
   else if(c.t==='con'){body='<div class="big">'+esc(v.inf)+'</div><div class="subj">'+esc(S[c.p][0])+'</div>';a=esc(S[c.p][0]+' '+conj(v,c.p))+(note(v)?'<small>'+esc(note(v))+'</small>':'')}
   else{body='<div class="big">'+esc(v.inf)+'</div><div class="q">Create a sentence with the verb.</div>';a='<small>Example:</small>'+esc(v.ex)}
   return '<span class="chip" style="background:'+kc+'">'+kl+'</span><span class="hint" id="hint"></span>'+body+'<div class="ans" id="ans" hidden>✅ '+a+'</div>'};
-const paint=(c,hint)=>{if(!c){const n=pool().length;$('card').innerHTML='<div class="msg">'+'¡No quedan tarjetas!'+'</div>';sync();return}$('card').innerHTML=html(c);$('hint').textContent=(out.size?'Quedan '+pool().length+' verbos · ':'')+hint;sync()};
+const paint=(c,hint)=>{if(!c){const n=pool().length;$('card').innerHTML='<div class="msg">'+(n?'Tarjeta eliminada':'¡No quedan tarjetas!')+'</div>';sync();return}$('card').innerHTML=html(c);$('hint').textContent=hint;sync()};
 const sync=()=>{$('del').disabled=spinning||!cur;$('see').disabled=spinning||!cur;$('go').disabled=!spinning&&!pool().length;$('reset').disabled=!out.size};
 const tick=()=>{cur=make();paint(cur,'Clic para parar')};
 const start=()=>{if(spinning||!pool().length)return;spinning=true;stopping=false;$('stage').classList.add('spin');$('go').textContent='¡Parar!';$('see').disabled=true;
@@ -172,7 +172,7 @@ const toggle=()=>spinning?stop():start();
 $('stage').onclick=toggle;$('go').onclick=toggle;
 $('stage').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();toggle()}};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
-$('del').onclick=()=>{if(spinning||!cur)return;out.add(cur.v.inf);cur=pool().length?make():null;paint(cur,'Clic para barajar')};
+$('del').onclick=()=>{if(spinning||!cur)return;out.add(cur.v.inf);cur=null;paint(null)};
 $('reset').onclick=()=>{out.clear();if(!spinning){if(!cur)cur=make();paint(cur,'Clic para barajar')}sync()};
 $('see').onclick=()=>{const a=$('ans');if(!a)return;a.hidden=!a.hidden;$('see').textContent=a.hidden?'Ver respuesta':'Ocultar respuesta'};
 document.querySelectorAll('.kch').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(kinds.has(k)){if(kinds.size===1)return;kinds.delete(k)}else kinds.add(k);b.setAttribute('aria-pressed',kinds.has(k));sync()});

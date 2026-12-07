@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos interactivos español</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd23f;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  --c1:#13917f;--c2:#e4352b;--c3:#2459d6;--c4:#8a3fd1;--c5:#f07a1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Nunito,system-ui,sans-serif;padding:clamp(20px,4vw,56px) max(4vw,16px) 48px}
+header{max-width:1200px;margin:0 auto clamp(24px,4vw,44px);text-align:center}
+h1{font:800 clamp(44px,7vw,92px)/1 "Baloo 2",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+h1 .e{font-family:var(--emo);font-weight:400}
+header p{margin:.6em 0 0;font-weight:800;color:var(--mute);font-size:clamp(17px,1.8vw,22px)}
+.grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,2vw,26px)}
+.unit{background:var(--card);border:5px solid var(--ink);border-radius:30px;box-shadow:0 8px 0 rgba(0,0,0,.18);padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.unit.empty{opacity:.62;box-shadow:none;border-style:dashed}
+.num{align-self:flex-start;color:#fff;font:800 15px/1 Nunito,sans-serif;padding:.45em 1em;border-radius:99px;background:var(--col)}
+.unit h2{font:800 30px/1.05 "Baloo 2",system-ui,sans-serif;margin:0}
+.games{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.games a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--col);border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:800;font-size:19px;transition:transform .12s}
+.games a:hover,.games a:focus-visible{transform:translateY(-3px)}
+.games a:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.games .ic{font-family:var(--emo);font-size:26px;line-height:1}
+.soon{margin-top:auto;color:var(--mute);font-weight:800}
+footer{max-width:1200px;margin:56px auto 0;padding-top:24px;border-top:4px dashed rgba(29,26,22,.25);text-align:center;color:var(--mute);font-weight:800}
+footer p{margin:.3em 0}
+footer .about{font-size:20px;color:var(--ink)}
+footer .credit{font-size:15px}
+footer .e{font-family:var(--emo);font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <h1>Recursos interactivos español <span class="e">🎲</span></h1>
+  <p>Aprende y juega en español</p>
+</header>
+<main class="grid" id="grid"></main>
+<footer>
+  <p class="about">Por <strong>Sara</strong>, profesora de español</p>
+  <p class="credit">Recursos creados con la ayuda de Claude (Anthropic)</p>
+</footer>
+
+<script>
+/* ============================================================
+   PARA AÑADIR UN JUEGO NUEVO:
+   1. Sube el archivo del juego a la carpeta de su unidad
+      (por ejemplo: unidad-05/mi-juego.html).
+   2. Añade una línea en "juegos" de esa unidad, así:
+      { nombre: "Mi juego", icono: "🃏", enlace: "unidad-05/mi-juego.html" },
+   Para poner nombre a una unidad, cambia el texto de "titulo".
+   ============================================================ */
+const unidades = [
+  { numero: 1,  titulo: "",                 juegos: [] },
+  { numero: 2,  titulo: "Un día en mi vida", juegos: [
+      { nombre: "Tarjetas de verbos", icono: "🃏", enlace: "unidad-02/tarjetas-verbos.html" },
+  ] },
+  { numero: 3,  titulo: "", juegos: [] },
+  { numero: 4,  titulo: "", juegos: [] },
+  { numero: 5,  titulo: "", juegos: [] },
+  { numero: 6,  titulo: "", juegos: [] },
+  { numero: 7,  titulo: "", juegos: [] },
+  { numero: 8,  titulo: "", juegos: [] },
+  { numero: 9,  titulo: "", juegos: [] },
+  { numero: 10, titulo: "", juegos: [] },
+  { numero: 11, titulo: "", juegos: [] },
+  { numero: 12, titulo: "", juegos: [] },
+  { numero: 13, titulo: "", juegos: [] },
+  { numero: 14, titulo: "", juegos: [] },
+  { numero: 15, titulo: "", juegos: [] },
+];
+
+const colores = ["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
+const grid = document.getElementById("grid");
+for (const u of unidades) {
+  const card = document.createElement("section");
+  card.className = "unit" + (u.juegos.length ? "" : " empty");
+  card.style.setProperty("--col", colores[(u.numero - 1) % colores.length]);
+  const num = document.createElement("span");
+  num.className = "num"; num.textContent = "Unidad " + u.numero;
+  const h2 = document.createElement("h2");
+  h2.textContent = u.titulo || "Unidad " + u.numero;
+  card.append(num, h2);
+  if (u.juegos.length) {
+    const ul = document.createElement("ul"); ul.className = "games";
+    for (const j of u.juegos) {
+      const li = document.createElement("li");
+      const a = document.createElement("a"); a.href = j.enlace;
+      const ic = document.createElement("span"); ic.className = "ic"; ic.textContent = j.icono || "🎮";
+      a.append(ic, document.createTextNode(j.nombre));
+      li.append(a); ul.append(li);
+    }
+    card.append(ul);
+  } else {
+    const s = document.createElement("p"); s.className = "soon"; s.textContent = "Próximamente";
+    card.append(s);
+  }
+  grid.append(card);
+}
+</script>
+</body>
+</html>

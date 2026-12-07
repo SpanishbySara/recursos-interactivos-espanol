@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas de verbos</title>
+<meta name="claude:search" content="Barajador de tarjetas para la clase de español: las tarjetas de retos con verbos regulares, reflexivos e irregulares de la rutina diaria cambian muy rápido y se paran al instante con un clic o con la barra espaciadora. Cada tarjeta es un reto en inglés: adivinar el verbo por una imagen, conjugarlo con un sujeto o crear una frase. Parecido a una tragaperras o ruleta de tarjetas, grande para proyectar, con botón de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, classroom game projected on the board
+   IDEA a stack of printed flashcards flicking past like a slot machine, stopped by the teacher's click
+   PICTURE the one large card, filling the screen
+   COLOUR sunny yellow ground, cream card, ink; teal picture, red conjugate, blue sentence
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT one screen: card fills the space, a slim bar of controls underneath; same on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:light-dark(#5b5141,#bdb2c9);--img:#13917f;--con:#e4352b;--fra:#2459d6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(12px,2.5vw,36px) max(3vw,16px);gap:clamp(10px,1.6vw,20px);overflow:hidden}
+.stage{flex:1;position:relative;cursor:pointer;outline:none;min-height:0}
+.card{position:absolute;inset:0;background:var(--card);border:clamp(4px,.4vw,6px) solid var(--ink);border-radius:clamp(24px,3vw,52px);box-shadow:0 clamp(6px,.8vw,14px) 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,40px);padding:clamp(56px,9vh,110px) 24px clamp(24px,5vh,60px);text-align:center;overflow:hidden}
+.stage:focus-visible .card{outline:5px solid var(--fra);outline-offset:4px}
+.chip{position:absolute;top:clamp(14px,2.4vh,30px);left:clamp(14px,2vw,34px);color:#fff;font:800 clamp(17px,2vw,34px)/1 Nunito,sans-serif;padding:.4em 1em;border-radius:99px}
+.big{font:800 clamp(52px,min(11vw,17vh),210px)/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.pic{font:clamp(90px,min(16vw,28vh),300px)/1 var(--emo);letter-spacing:-.05em;white-space:nowrap}
+.q{font:800 clamp(26px,min(4.6vw,7.5vh),84px)/1.1 "Baloo 2",system-ui,sans-serif;text-wrap:balance}
+.subj{background:var(--ink);color:var(--card);padding:.08em .5em;border-radius:.28em;font:800 clamp(34px,min(6.4vw,10vh),120px)/1.15 "Baloo 2",system-ui,sans-serif}
+.ans{background:var(--img);color:#fff;border-radius:.5em;padding:.3em .8em;font:800 clamp(24px,min(3.6vw,6.5vh),68px)/1.15 "Baloo 2",sans-serif;display:flex;flex-wrap:wrap;gap:.2em .5em;align-items:baseline;justify-content:center}
+.ans small{font:800 .55em/1 Nunito,sans-serif;opacity:.9}
+.ans[hidden]{display:none}
+.spin .card{border-style:dashed}
+.spin .chip,.spin .big,.spin .pic,.spin .q,.spin .subj{opacity:.88}
+.hint{position:absolute;right:clamp(14px,2vw,34px);top:clamp(16px,2.6vh,34px);font-weight:800;color:var(--mute);font-size:clamp(14px,1.3vw,20px)}
+.stop{animation:land .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{scale:.94}100%{scale:1}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+button{font:800 17px/1 Nunito,sans-serif;min-height:48px;padding:0 20px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid var(--fra);outline-offset:2px}
+button:active{translate:0 2px}
+.go{background:var(--con);border-color:var(--con);color:#fff;min-width:150px}
+.go:hover{background:#c92a21}
+.chk[aria-pressed=true]{color:#fff}
+.chk[data-t=img][aria-pressed=true]{background:var(--img);border-color:var(--img)}
+.chk[data-t=con][aria-pressed=true]{background:var(--con);border-color:var(--con)}
+.chk[data-t=fra][aria-pressed=true]{background:var(--fra);border-color:var(--fra)}
+.kch,.kch:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kch[aria-pressed=true],.kch[aria-pressed=true]:hover{background:#ffc400;color:var(--ink);border-color:var(--ink)}
+.sep{width:1px;height:32px;background:var(--ink);opacity:.25}
+@media(max-width:600px){.sep{display:none}button{padding:0 14px;font-size:16px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.stop{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" tabindex="0" role="button" aria-label="Barajar o parar las tarjetas">
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+<div class="bar">
+  <button class="go" id="go">Barajar</button>
+  <button id="see">Ver respuesta</button>
+  <span class="sep"></span>
+  <button class="chk" data-t="img" aria-pressed="true">Picture</button>
+  <button class="chk" data-t="con" aria-pressed="true">Conjugate</button>
+  <button class="chk" data-t="fra" aria-pressed="true">Sentence</button>
+  <span class="sep"></span>
+  <button class="kch" data-k="r" aria-pressed="true">Regulares</button>
+  <button class="kch" data-k="x" aria-pressed="true">Reflexivos</button>
+  <button class="kch" data-k="i" aria-pressed="true">Irregulares</button>
+  <span class="sep"></span>
+  <button id="full">Pantalla completa</button>
+</div>
+<script>
+{
+// [infinitivo, significado, tipo r/x/i, formas (vacío = regular), imagen, frase de ejemplo, nota]
+const RAW=[
+['comer','to eat','r','','🍽️','Yo como en casa con mi familia.'],
+['desayunar','to have breakfast','r','','🥣☀️','Mi hermana desayuna cereales a las siete.'],
+['cenar','to have dinner','r','','🍝🌙','Nosotros cenamos a las nueve de la noche.'],
+['trabajar','to work','r','','💼','Mi padre trabaja en un hospital.'],
+['estudiar','to study','r','','📚✏️','Yo estudio español por la tarde.'],
+['comprar','to buy','r','','🛒','Mi madre compra fruta en el mercado.'],
+['bailar','to dance','r','','💃','Mis amigos bailan los fines de semana.'],
+['cantar','to sing','r','','🎤','Tú cantas muy bien.'],
+['descansar','to rest','r','','🛋️😌','Yo descanso después de comer.'],
+['pasear','to go for a walk','r','','🚶🌳','Nosotros paseamos por el parque.'],
+['cocinar','to cook','r','','🧑‍🍳','Mi abuela cocina paella los domingos.'],
+['limpiar','to clean','r','','🧹','Yo limpio mi habitación los sábados.'],
+['llegar','to arrive','r','','🚶➡️🏠','Mi hermano llega a casa a las cinco.'],
+['leer','to read','r','','📖','Yo leo un libro antes de dormir.'],
+['escribir','to write','r','','✍️','Tú escribes mensajes a tus amigos.'],
+['beber','to drink','r','','🥤','Nosotros bebemos agua en clase.'],
+['ver','to see, to watch','r','veo,ves,ve,vemos,veis,ven','📺👀','Mis padres ven la televisión por la noche.','irregular yo form: veo'],
+['llamar','to call','r','','📞','Yo llamo a mi abuela todos los días.'],
+['enviar','to send','r','envío,envías,envía,enviamos,enviáis,envían','📤✉️','Ella envía un correo a su profesora.','accent: envío, envías, envía, envían'],
+['ganar','to win, to earn','r','','🏆','Mi equipo gana el partido.'],
+['vivir','to live','r','','🏡','Yo vivo en una ciudad pequeña.'],
+['preparar','to prepare','r','','🥪','Mi madre prepara la comida.'],
+['olvidar','to forget','r','','🤦❓','Yo olvido mis llaves a veces.'],
+['quedar','to meet up','r','','☕👫','Nosotros quedamos con amigos los viernes.'],
+['correr','to run','r','','🏃','Mi hermana corre en el parque.'],
+['aprender','to learn','r','','🧠💡','Vosotros aprendéis español en el colegio.'],
+['ayudar','to help','r','','🆘🙋','Yo ayudo a mi padre en la cocina.'],
+['hablar','to speak, to talk','r','','🗣️','Nosotros hablamos con la profesora.'],
+['compartir','to share','r','','🍕🤝','Yo comparto mi comida con mi amigo.'],
+['abrir','to open','r','','🚪🔓','Él abre la ventana por la mañana.'],
+['apagar','to turn off','r','','💡❌','Yo apago la luz a las once.'],
+['escuchar','to listen (to)','r','','🎧','Mis amigos escuchan música.'],
+['viajar','to travel','r','','🧳🌍','Nosotros viajamos en verano.'],
+['organizar','to organise','r','','🗂️📅','Yo organizo mi mochila por la noche.'],
+['despertarse','to wake up','x','me despierto,te despiertas,se despierta,nos despertamos,os despertáis,se despiertan','⏰👀','Yo me despierto a las siete.','stem change e → ie'],
+['levantarse','to get up','x','','🛏️🧍','Mi hermano se levanta tarde los sábados.'],
+['ducharse','to shower','x','','🚿','Yo me ducho por la mañana.'],
+['vestirse','to get dressed','x','me visto,te vistes,se viste,nos vestimos,os vestís,se visten','👕👖','Ella se viste después de desayunar.','stem change e → i'],
+['lavarse','to wash (oneself)','x','','🧼👐','Yo me lavo los dientes después de comer.'],
+['acostarse','to go to bed','x','me acuesto,te acuestas,se acuesta,nos acostamos,os acostáis,se acuestan','🛏️🌙','Nosotros nos acostamos a las diez.','stem change o → ue'],
+['dormirse','to fall asleep','x','me duermo,te duermes,se duerme,nos dormimos,os dormís,se duermen','😪➡️😴','Mi hermano se duerme en el sofá.','stem change o → ue'],
+['quedarse','to stay','x','','🏠🛋️','Yo me quedo en casa los domingos.'],
+['tomarse','to have (food or drink)','x','','☕🙂','Mi padre se toma un café por la mañana.'],
+['maquillarse','to put on makeup','x','','💄','Mi hermana se maquilla antes de salir.'],
+['ser','to be (who/what)','i','soy,eres,es,somos,sois,son','🪪🙋','Yo soy estudiante.','irregular'],
+['estar','to be (where/how)','i','estoy,estás,está,estamos,estáis,están','📍😊','Nosotros estamos en clase.','irregular'],
+['ir','to go','i','voy,vas,va,vamos,vais,van','🚌➡️🏫','Yo voy al colegio en autobús.','irregular'],
+['dormir','to sleep','i','duermo,duermes,duerme,dormimos,dormís,duermen','💤🛌','Yo duermo ocho horas.','stem change o → ue'],
+['salir','to go out, to leave','i','salgo,sales,sale,salimos,salís,salen','🚪🏃','Yo salgo de casa a las ocho.','irregular yo form: salgo'],
+['venir','to come','i','vengo,vienes,viene,venimos,venís,vienen','🏃⬅️','Mi amiga viene a mi casa.','irregular yo + e → ie'],
+['tener','to have','i','tengo,tienes,tiene,tenemos,tenéis,tienen','🤲🐶','Yo tengo un perro.','irregular yo + e → ie'],
+['poder','to be able to, can','i','puedo,puedes,puede,podemos,podéis,pueden','💪✅','Tú puedes jugar al fútbol.','stem change o → ue'],
+['hacer','to do, to make','i','hago,haces,hace,hacemos,hacéis,hacen','📝✅','Yo hago los deberes por la tarde.','irregular yo form: hago'],
+['preferir','to prefer','i','prefiero,prefieres,prefiere,preferimos,preferís,prefieren','☕❤️','Yo prefiero el té.','stem change e → ie'],
+['conocer','to know (a person/place)','i','conozco,conoces,conoce,conocemos,conocéis,conocen','👋🙂','Yo conozco a tu hermano.','irregular yo form: conozco'],
+['conducir','to drive','i','conduzco,conduces,conduce,conducimos,conducís,conducen','🚗','Mi madre conduce al trabajo.','irregular yo form: conduzco'],
+['coger','to take, to catch','i','cojo,coges,coge,cogemos,cogéis,cogen','🚌✋','Yo cojo el autobús a las ocho.','spelling change in yo: cojo'],
+['encender','to turn on','i','enciendo,enciendes,enciende,encendemos,encendéis,encienden','💡✅','Yo enciendo la luz.','stem change e → ie'],
+['cerrar','to close','i','cierro,cierras,cierra,cerramos,cerráis,cierran','🚪🔒','Ella cierra la puerta.','stem change e → ie'],
+['volar','to fly','i','vuelo,vuelas,vuela,volamos,voláis,vuelan','✈️☁️','El avión vuela muy alto.','stem change o → ue']
+];
+const S=[['yo','Yo'],['tú','Tú'],['él / ella','Mi hermana'],['nosotros / nosotras','Nosotros'],['vosotros / vosotras','Vosotros'],['ellos / ellas','Mis amigos']];
+const PR=['me','te','se','nos','os','se'];
+const END={ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']};
+const gen=inf=>{const x=inf.endsWith('se'),b=x?inf.slice(0,-2):inf,st=b.slice(0,-2);return END[b.slice(-2)].map((e,p)=>(x?PR[p]+' ':'')+st+e)};
+const V=RAW.map(([inf,sig,k,f,img,ex,nt])=>({inf,sig,k,f:f?f.split(','):gen(inf),img,ex,nt:nt||'',x:k==='x'}));
+const conj=(v,p)=>v.f[p];
+const note=v=>v.nt;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const K={img:['Picture','var(--img)'],con:['Conjugate','var(--con)'],fra:['Sentence','var(--fra)']};
+let kinds=new Set(['r','x','i']),types=new Set(['img','con','fra']),cur=null,timer=null,spinning=false,stopping=false,last=[];
+const make=()=>{const P=V.filter(o=>kinds.has(o.k)),L=last.slice(0,Math.min(8,P.length-1));let v;do v=rnd(P);while(L.includes(v.inf));return{v,t:rnd([...types]),p:Math.floor(Math.random()*6)}};
+const html=c=>{const v=c.v,[kl,kc]=K[c.t];let body,a;
+  if(c.t==='img'){body='<div class="pic">'+v.img+'</div><div class="q">Which verb is it?</div>';a=esc(v.inf)+'<small>'+esc(v.sig)+'</small>'}
+  else if(c.t==='con'){body='<div class="big">'+esc(v.inf)+'</div><div class="subj">'+esc(S[c.p][0])+'</div>';a=esc(S[c.p][0]+' '+conj(v,c.p))+(note(v)?'<small>'+esc(note(v))+'</small>':'')}
+  else{body='<div class="big">'+esc(v.inf)+'</div><div class="q">Create a sentence with the verb.</div>';a='<small>Example:</small>'+esc(v.ex)}
+  return '<span class="chip" style="background:'+kc+'">'+kl+'</span><span class="hint" id="hint"></span>'+body+'<div class="ans" id="ans" hidden>✅ '+a+'</div>'};
+const paint=(c,hint)=>{$('card').innerHTML=html(c);$('hint').textContent=hint};
+const tick=()=>{cur=make();paint(cur,'Clic para parar')};
+const start=()=>{if(spinning)return;spinning=true;stopping=false;$('stage').classList.add('spin');$('go').textContent='¡Parar!';$('see').disabled=true;
+  const loop=()=>{tick();timer=setTimeout(loop,110)};loop()};
+const stop=()=>{if(!spinning)return;clearTimeout(timer);land()};
+const land=()=>{spinning=false;stopping=false;$('stage').classList.remove('spin');paint(cur,'Clic para barajar');
+  last=[cur.v.inf,...last].slice(0,8);const c=$('card');c.classList.remove('stop');void c.offsetWidth;c.classList.add('stop');
+  $('go').textContent='Barajar';$('see').disabled=false;$('see').textContent='Ver respuesta'};
+const toggle=()=>spinning?stop():start();
+$('stage').onclick=toggle;$('go').onclick=toggle;
+$('stage').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();toggle()}};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+$('see').onclick=()=>{const a=$('ans');if(!a)return;a.hidden=!a.hidden;$('see').textContent=a.hidden?'Ver respuesta':'Ocultar respuesta'};
+document.querySelectorAll('.kch').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(kinds.has(k)){if(kinds.size===1)return;kinds.delete(k)}else kinds.add(k);b.setAttribute('aria-pressed',kinds.has(k))});
+document.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(types.has(t)){if(types.size===1)return;types.delete(t)}else types.add(t);b.setAttribute('aria-pressed',types.has(t))});
+$('full').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+cur={v:V.find(o=>o.inf==='levantarse'),t:'con',p:3};paint(cur,'Clic para barajar');
+}
+</script>
+</body>
+</html>

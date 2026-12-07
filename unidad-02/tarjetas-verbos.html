@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarjetas de verbos</title>
-<meta name="claude:search" content="Barajador de tarjetas para la clase de español: las tarjetas de retos con verbos regulares, reflexivos e irregulares de la rutina diaria cambian muy rápido y se paran al instante con un clic o con la barra espaciadora. Cada tarjeta es un reto en inglés: adivinar el verbo por una imagen, conjugarlo con un sujeto o crear una frase. Parecido a una tragaperras o ruleta de tarjetas, grande para proyectar, con botón de respuesta.">
+<meta name="claude:search" content="Barajador de tarjetas para la clase de español: las tarjetas de retos con verbos regulares, reflexivos e irregulares de la rutina diaria cambian muy rápido y se paran al instante con un clic o con la barra espaciadora. Cada tarjeta es un reto en inglés: adivinar el verbo por una imagen, conjugarlo con un sujeto o crear una frase. Parecido a una tragaperras o ruleta de tarjetas, grande para proyectar, con botón de respuesta y botón para eliminar tarjetas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,8 @@ button:active{translate:0 2px}
 .chk[data-t=fra][aria-pressed=true]{background:var(--fra);border-color:var(--fra)}
 .kch,.kch:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .kch[aria-pressed=true],.kch[aria-pressed=true]:hover{background:#ffc400;color:var(--ink);border-color:var(--ink)}
+.msg{font:800 clamp(30px,min(5vw,8vh),90px)/1.1 "Baloo 2",system-ui,sans-serif;color:var(--mute);text-wrap:balance}
+button:disabled{opacity:.45;cursor:not-allowed;translate:none}
 .sep{width:1px;height:32px;background:var(--ink);opacity:.25}
 @media(max-width:600px){.sep{display:none}button{padding:0 14px;font-size:16px}.hint{display:none}}
 @media(prefers-reduced-motion:reduce){.stop{animation:none}}
@@ -60,6 +62,8 @@ button:active{translate:0 2px}
 <div class="bar">
   <button class="go" id="go">Barajar</button>
   <button id="see">Ver respuesta</button>
+  <button id="del">Eliminar tarjeta</button>
+  <button id="reset" disabled>Recuperar todas</button>
   <span class="sep"></span>
   <button class="chk" data-t="img" aria-pressed="true">Picture</button>
   <button class="chk" data-t="con" aria-pressed="true">Conjugate</button>
@@ -147,16 +151,18 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const K={img:['Picture','var(--img)'],con:['Conjugate','var(--con)'],fra:['Sentence','var(--fra)']};
-let kinds=new Set(['r','x','i']),types=new Set(['img','con','fra']),cur=null,timer=null,spinning=false,stopping=false,last=[];
-const make=()=>{const P=V.filter(o=>kinds.has(o.k)),L=last.slice(0,Math.min(8,P.length-1));let v;do v=rnd(P);while(L.includes(v.inf));return{v,t:rnd([...types]),p:Math.floor(Math.random()*6)}};
+let kinds=new Set(['r','x','i']),types=new Set(['img','con','fra']),cur=null,timer=null,spinning=false,stopping=false,last=[],out=new Set();
+const pool=()=>V.filter(o=>kinds.has(o.k)&&!out.has(o.inf));
+const make=()=>{const P=pool(),L=last.filter(i=>P.some(o=>o.inf===i)).slice(0,Math.max(0,Math.min(8,P.length-1)));let v;do v=rnd(P);while(L.includes(v.inf));return{v,t:rnd([...types]),p:Math.floor(Math.random()*6)}};
 const html=c=>{const v=c.v,[kl,kc]=K[c.t];let body,a;
   if(c.t==='img'){body='<div class="pic">'+v.img+'</div><div class="q">Which verb is it?</div>';a=esc(v.inf)+'<small>'+esc(v.sig)+'</small>'}
   else if(c.t==='con'){body='<div class="big">'+esc(v.inf)+'</div><div class="subj">'+esc(S[c.p][0])+'</div>';a=esc(S[c.p][0]+' '+conj(v,c.p))+(note(v)?'<small>'+esc(note(v))+'</small>':'')}
   else{body='<div class="big">'+esc(v.inf)+'</div><div class="q">Create a sentence with the verb.</div>';a='<small>Example:</small>'+esc(v.ex)}
   return '<span class="chip" style="background:'+kc+'">'+kl+'</span><span class="hint" id="hint"></span>'+body+'<div class="ans" id="ans" hidden>✅ '+a+'</div>'};
-const paint=(c,hint)=>{$('card').innerHTML=html(c);$('hint').textContent=hint};
+const paint=(c,hint)=>{if(!c){const n=pool().length;$('card').innerHTML='<div class="msg">'+(n?'Tarjeta eliminada.<br>Quedan '+n+' verbos.':'¡No quedan tarjetas!')+'</div>';sync();return}$('card').innerHTML=html(c);$('hint').textContent=hint;sync()};
+const sync=()=>{$('del').disabled=spinning||!cur;$('see').disabled=spinning||!cur;$('go').disabled=!spinning&&!pool().length;$('reset').disabled=!out.size};
 const tick=()=>{cur=make();paint(cur,'Clic para parar')};
-const start=()=>{if(spinning)return;spinning=true;stopping=false;$('stage').classList.add('spin');$('go').textContent='¡Parar!';$('see').disabled=true;
+const start=()=>{if(spinning||!pool().length)return;spinning=true;stopping=false;$('stage').classList.add('spin');$('go').textContent='¡Parar!';$('see').disabled=true;
   const loop=()=>{tick();timer=setTimeout(loop,110)};loop()};
 const stop=()=>{if(!spinning)return;clearTimeout(timer);land()};
 const land=()=>{spinning=false;stopping=false;$('stage').classList.remove('spin');paint(cur,'Clic para barajar');
@@ -166,8 +172,10 @@ const toggle=()=>spinning?stop():start();
 $('stage').onclick=toggle;$('go').onclick=toggle;
 $('stage').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();toggle()}};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+$('del').onclick=()=>{if(spinning||!cur)return;out.add(cur.v.inf);cur=null;paint(null)};
+$('reset').onclick=()=>{out.clear();if(!spinning&&!cur){cur=make();paint(cur,'Clic para barajar')}sync()};
 $('see').onclick=()=>{const a=$('ans');if(!a)return;a.hidden=!a.hidden;$('see').textContent=a.hidden?'Ver respuesta':'Ocultar respuesta'};
-document.querySelectorAll('.kch').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(kinds.has(k)){if(kinds.size===1)return;kinds.delete(k)}else kinds.add(k);b.setAttribute('aria-pressed',kinds.has(k))});
+document.querySelectorAll('.kch').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(kinds.has(k)){if(kinds.size===1)return;kinds.delete(k)}else kinds.add(k);b.setAttribute('aria-pressed',kinds.has(k));sync()});
 document.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(types.has(t)){if(types.size===1)return;types.delete(t)}else types.add(t);b.setAttribute('aria-pressed',types.has(t))});
 $('full').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 cur={v:V.find(o=>o.inf==='levantarse'),t:'con',p:3};paint(cur,'Clic para barajar');

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrevista de trabajo (Parejas)</title>
+<meta name="claude:search" content="Roleplay en pareja para la clase de español, Unidad 1 de conversación básica: un estudiante es el empresario y tiene una oferta de trabajo («Necesitas un profesor de yoga», «Necesitas un veterinario»…) con requisitos; el Estudiante B es un candidato con una ficha secreta. A hace las preguntas de la unidad (¿Cómo te llamas?, ¿De dónde eres?, ¿Qué idiomas hablas?…), marca los requisitos y decide si lo contrata. Después presenta al candidato en tercera persona. Luego cambian los papeles. Cuatro ofertas, dos candidatos por oferta y dos niveles: Nivel 1 (A1) con tres requisitos y las preguntas escritas, y Nivel 2 (A2) igual pero el empresario crea las preguntas a partir de palabras clave, para proyectar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, classroom roleplay projected on the board
+   IDEA a printed job advert pinned to the board, the candidate's CV card, and the interviewer's checklist
+   PICTURE the job advert and the question sheet side by side; the CV card on its own
+   COLOUR sunny yellow ground, cream cards, ink; Estudiante A blue, Estudiante B red, green for the decision
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT short header, cards fill the screen, slim control bar underneath; stacks on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:#6b604f;--top:light-dark(#1d1a16,#f3ecdf);--a:#2459d6;--b:#e4352b;--or:#f07c12;--ok:#13917f;--lila:#9b6fd6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;padding:clamp(12px,2vw,30px) max(3vw,16px);gap:clamp(10px,1.4vw,18px);overflow-x:clip}
+.e{font-family:var(--emo);font-weight:400}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;color:var(--top)}
+h1{margin:0;font:800 clamp(32px,3.6vw,52px)/1.05 "Baloo 2",system-ui,sans-serif}
+.sub{font-size:.55em;opacity:.75}
+.task{margin:0;font-weight:800;font-size:clamp(16px,1.4vw,21px);max-width:62ch;text-wrap:balance}
+main{flex:1;display:flex;flex-direction:column}
+main.show{animation:in .3s ease-out}
+@keyframes in{from{opacity:.3;translate:0 6px}}
+.one{flex:1;display:grid;grid-template-columns:minmax(0,680px);justify-content:center;align-items:start}
+.two{flex:1;display:grid;grid-template-columns:minmax(0,600px) minmax(0,600px);justify-content:center;gap:clamp(14px,2vw,30px);align-items:start}
+.big{background:var(--card);border:5px solid var(--ink);border-radius:clamp(22px,2.4vw,40px);box-shadow:0 10px 0 rgba(0,0,0,.18);overflow:hidden}
+.bh{display:flex;align-items:center;gap:.6em;padding:clamp(10px,1.6vh,20px) clamp(16px,2vw,28px);background:var(--c);color:#fff}
+.bh .ic{font:clamp(30px,min(3vw,5vh),54px)/1 var(--emo);background:#fff;border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center;border:4px solid var(--ink);flex:none}
+.bh h2{margin:0;font:800 clamp(32px,min(3.2vw,5.6vh),56px)/1 "Baloo 2",sans-serif}
+.bh small{display:block;font:800 clamp(15px,1.25vw,21px)/1.25 Nunito,sans-serif;opacity:.95;margin-top:.2em}
+.bh .tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:.15em .8em;font:800 clamp(13px,1vw,16px)/1.4 Nunito,sans-serif;margin-bottom:.3em}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2em;padding:clamp(8px,1.4vh,16px) clamp(16px,2vw,28px) clamp(12px,2vh,22px);font-weight:800;font-size:clamp(17px,min(1.5vw,2.8vh),26px)}
+.rows div{display:grid;grid-template-columns:1.6em 1fr;align-items:center;gap:.4em;padding:.35em 0;border-bottom:2px dotted #d9cfbb}
+.rows .e{font-size:1.3em;line-height:1}
+.rows i{font-style:normal;display:block;color:var(--mute);font-size:.66em;line-height:1.1}
+.req{padding:clamp(10px,1.6vh,18px) clamp(16px,2vw,28px) clamp(14px,2vh,24px)}
+.req h3{margin:0 0 .3em;font:800 clamp(22px,1.9vw,32px)/1.1 "Baloo 2",sans-serif;color:var(--c)}
+.rq{display:grid;grid-template-columns:1.6em 1fr auto;align-items:center;gap:.5em;width:100%;text-align:left;min-height:auto;padding:.5em .2em;border:0;border-bottom:2px dotted #d9cfbb;border-radius:0;background:none;font-size:clamp(18px,min(1.7vw,3.2vh),30px)}
+.rq:hover{background:#fff6d6}
+.rq:last-child{border-bottom:0}
+.rq .e{font-size:1.25em}
+.mk{display:grid;place-items:center;width:1.6em;height:1.6em;border:3px solid var(--ink);border-radius:10px;font:800 .9em/1 Nunito;background:#fff}
+.mk.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.mk.n{background:var(--b);border-color:var(--b);color:#fff}
+.hint{margin:.5em 0 0;font-weight:800;color:var(--mute);font-size:clamp(14px,1.05vw,17px)}
+.cover{background:var(--card);border:5px dashed var(--ink);border-radius:40px;min-height:min(60vh,520px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px}
+.cover .e{font-size:clamp(70px,9vw,140px);line-height:1}
+.cover p{margin:0;font:800 clamp(26px,min(3vw,5vh),50px)/1.1 "Baloo 2",sans-serif;text-wrap:balance}
+.cover p small{display:block;font-size:.6em;color:var(--mute)}
+.stack{display:flex;flex-direction:column;gap:12px;align-items:center}
+.chip{display:inline-block;color:#fff;font-weight:800;border-radius:99px;padding:.35em 1em;font-size:clamp(15px,1.3vw,22px)}
+.box{background:var(--card);border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 rgba(0,0,0,.18);padding:clamp(14px,1.6vw,24px)}
+.box h2{margin:0 0 .3em;font:800 clamp(24px,2.2vw,36px)/1.05 "Baloo 2",sans-serif;color:var(--c)}
+.box h2 .en{display:block;font:800 .5em/1.3 Nunito,sans-serif;color:var(--mute)}
+.box p{margin:0;padding:.4em 0;border-bottom:2px dotted #d9cfbb;font-weight:800;font-size:clamp(18px,min(1.6vw,3vh),30px);line-height:1.25}
+.box p:last-child{border-bottom:0}
+.qs p{display:flex;gap:.5em;align-items:center}
+.qs p .e{flex:none;width:1.6em;text-align:center}
+.tr{display:block;font-size:.62em;color:var(--mute)}
+.ph{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start}
+.pres p{font-size:clamp(16px,min(1.35vw,2.4vh),24px);padding:.3em 0}
+.gap{display:inline-block;width:4.5em;border-bottom:3px solid var(--ink);margin:0 .15em}
+.model{background:var(--ok);color:#fff;border-radius:18px;padding:.7em 1em;font-weight:800;font-size:clamp(17px,min(1.4vw,2.6vh),26px);line-height:1.35;margin-top:12px}
+[hidden]{display:none!important}
+.dec{display:flex;flex-wrap:wrap;gap:10px;margin:.3em 0 .6em}
+.dec button{font-size:clamp(17px,1.4vw,22px);min-height:56px;padding:0 20px}
+.verdict{border-radius:18px;padding:.6em 1em;font-weight:800;font-size:clamp(17px,min(1.4vw,2.6vh),26px);line-height:1.3;color:#fff;margin-bottom:.6em}
+/* barra */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 13px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+button:active{translate:0 2px}
+.col{background:var(--c);border-color:var(--c);color:#fff}
+.col:hover{background:var(--c);filter:brightness(.9)}
+.lv,.lv:hover{background:#ffc400;color:var(--ink);border-color:#e0a800}
+.bar .col[aria-pressed=true],.lv[aria-pressed=true],.bar .col[aria-pressed=true]:hover,.lv[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:#fff;filter:none}
+.bar [aria-pressed=true]::before{content:"✓ "}
+.go{background:#1f9d55;border-color:#1f9d55;color:#fff}.go:hover{background:#17804a}
+.bar button{padding:0 11px;font-size:15px}
+.sep{width:1px;height:32px;background:var(--ink);opacity:.25}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,680px)}.ph{grid-template-columns:1fr}}
+@media(max-width:600px){.rows{grid-template-columns:1fr}.sep{display:none}}
+@media(prefers-reduced-motion:reduce){main.show{animation:none}}
+.top{display:flex;align-items:center}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-1"><span class="arr">←</span>Volver a la unidad</a></nav>
+<header>
+  <h1>Entrevista de trabajo <span class="sub">(Parejas)</span></h1>
+  <p class="task" id="task"></p>
+</header>
+<main id="main" aria-live="polite"></main>
+<nav class="bar" aria-label="Controles del profesor">
+  <button class="col" style="--c:var(--a)" data-v="a">Empresario</button>
+  <button class="col" style="--c:var(--b)" data-v="b">Candidato</button>
+  <button class="col" style="--c:var(--lila)" data-v="f">Frases útiles</button>
+  <button class="col" style="--c:var(--ok)" data-v="d">¿Contratas?</button>
+  <span class="sep"></span>
+  <button class="lv" data-l="1">Nivel 1</button>
+  <button class="lv" data-l="2">Nivel 2</button>
+  <span class="sep"></span>
+  <button class="lv" data-o="0">Oferta 1</button>
+  <button class="lv" data-o="1">Oferta 2</button>
+  <button class="lv" data-o="2">Oferta 3</button>
+  <button class="lv" data-o="3">Oferta 4</button>
+  <span class="sep"></span>
+  <button class="go" id="sw">Cambiar papeles</button>
+  <button class="col" style="--c:var(--or)" id="new">Otro candidato</button>
+  <button id="fs">Pantalla completa</button>
+</nav>
+<script>
+{
+// Ofertas: icono, puesto, lugar, requisitos [emoji, texto]; cada una con dos candidatos (ok = cumple cada requisito)
+const O=[
+ {ic:"🪷",job:"Profesor de yoga",where:"Centro de yoga en Málaga",req:[["🗣️","Habla español e inglés","The candidate doesn't speak English"],["🏠","Vive en Málaga","The candidate doesn't live in Málaga"],["⚽","Le gusta hacer deporte","The candidate doesn't like sport"]],
+  c:[{n:"Lucía",ic:"🏅",job:"Deportista",age:31,pais:"Argentina",fl:"🇦🇷",city:"Málaga",idi:["español","inglés"],hob:["👟","hacer yoga y correr"],cum:"12 de mayo",ok:[1,1,1]},
+     {n:"Ben",ic:"📚",job:"Estudiante",age:27,pais:"Australia",fl:"🇦🇺",city:"Málaga",idi:["inglés","español"],hob:["🎮","jugar a videojuegos"],cum:"3 de enero",ok:[1,1,0]}]},
+ {ic:"🐾",job:"Veterinario",where:"Clínica de animales en Valencia",req:[["🗣️","Habla español e inglés","The candidate doesn't speak English"],["🏠","Vive en Valencia","The candidate doesn't live in Valencia"],["🐶","Le gustan los animales","The candidate doesn't like animals"]],
+  c:[{n:"Hugo",ic:"📚",job:"Estudiante",age:26,pais:"Francia",fl:"🇫🇷",city:"Valencia",idi:["francés","español","inglés"],hob:["🐕","pasear con su perro"],cum:"20 de agosto",ok:[1,1,1]},
+     {n:"Sofía",ic:"🛎️",job:"Recepcionista",age:29,pais:"Italia",fl:"🇮🇹",city:"Barcelona",idi:["italiano","español","inglés"],hob:["🐴","montar a caballo"],cum:"7 de marzo",ok:[1,0,1]}]},
+ {ic:"🛎️",job:"Recepcionista",where:"Hotel en Barcelona",req:[["🗣️","Habla inglés y francés","The candidate doesn't speak French"],["🏠","Vive en Barcelona","The candidate doesn't live in Barcelona"],["✈️","Le gusta viajar","The candidate doesn't like travelling"]],
+  c:[{n:"Laura",ic:"📚",job:"Estudiante",age:29,pais:"Francia",fl:"🇫🇷",city:"Barcelona",idi:["francés","inglés","español"],hob:["✈️","viajar"],cum:"15 de octubre",ok:[1,1,1]},
+     {n:"Tom",ic:"🗺️",job:"Guía",age:34,pais:"Irlanda",fl:"🇮🇪",city:"Barcelona",idi:["inglés","español"],hob:["✈️","viajar y hacer fotos"],cum:"25 de diciembre",ok:[0,1,1]}]},
+ {ic:"🖼️",job:"Guía de museo",where:"Museo de arte en Madrid",req:[["🗣️","Habla inglés y alemán","The candidate doesn't speak German"],["🏠","Vive en Madrid","The candidate doesn't live in Madrid"],["🎨","Le gusta el arte","The candidate doesn't like art"]],
+  c:[{n:"Jonas",ic:"🎨",job:"Artista",age:41,pais:"Alemania",fl:"🇩🇪",city:"Madrid",idi:["alemán","inglés","español"],hob:["🎨","pintar"],cum:"9 de febrero",ok:[1,1,1]},
+     {n:"Marta",ic:"🗺️",job:"Guía",age:26,pais:"España",fl:"🇪🇸",city:"Valencia",idi:["español","inglés","alemán"],hob:["🖼️","ir a museos"],cum:"30 de junio",ok:[1,0,1]}]}
+];
+// [pregunta, palabra clave, emoji]
+const Q=[["¿Cómo te llamas?","Nombre","👋"],["¿Cuántos años tienes?","Edad","🎂"],["¿De dónde eres?","Nacionalidad","🌍"],["¿Dónde vives?","Residencia","🏠"],["¿A qué te dedicas?","Trabajo","💼"],["¿Qué idiomas hablas?","Idiomas","🗣️"],["¿Qué te gusta hacer en tu tiempo libre?","Tiempo libre","🎨"],["¿Cuándo es tu cumpleaños (cumple)?","Cumpleaños","🎉"]];
+const F=[
+ ["Empresario","Employer",[["¡Hola! Bienvenido. / Bienvenida.","Hello! Welcome."],["Encantado. / Encantada.","Nice to meet you."],["Muy bien. Y…","Very good. And…"],["¿Algo más?","Anything else?"],["Gracias. Te llamamos.","Thank you. We'll call you."]],"var(--a)"],
+ ["Candidato","Candidate",[["¡Hola! Encantado. / Encantada.","Hello! Nice to meet you."],["Me llamo…","My name is…"],["Hablo… y un poco de…","I speak… and a little…"],["Me gusta mucho…","I really like…"],["Gracias por la entrevista.","Thank you for the interview."]],"var(--b)"],
+ ["Decidir","Deciding",[["¡Tienes el trabajo!","You've got the job!"],["¡Enhorabuena!","Congratulations!"],["Lo siento, no tienes el trabajo.","Sorry, you haven't got the job."],["Habla inglés, pero no habla francés.","He / She speaks English, but not French."],["Cumple todos los requisitos.","He / She meets all the requirements."]],"var(--ok)"]
+];
+const reqs=o=>o.req;
+const oks=(c,o)=>c.ok.map(Boolean);
+const lst=a=>a.length<2?a[0]:a.slice(0,-1).join(", ")+(/^h?i/.test(a.at(-1))?" e ":" y ")+a.at(-1);
+const facts=(c,o)=>[["👋","Your own name","Nombre"],["🎂",c.age+" años","Edad"],[c.fl,c.pais,"Nacionalidad"],["🏠",c.city,"Residencia"],[c.ic,c.job,"Trabajo"],["🗣️",c.idi.join(", "),"Idiomas"],[c.hob[0],c.hob[1],"Tiempo libre"],["🎉",c.cum,"Cumple"]];
+const model=(c,o)=>`Se llama… Tiene ${c.age} años. Es de ${c.pais}. Vive en ${c.city}. Es ${c.job.toLowerCase()}. Habla ${lst(c.idi)}. En su tiempo libre le gusta ${c.hob[1]}. Su cumple es el ${c.cum}.`;
+const frames=[["Se llama","."],["Tiene"," años."],["Es de","."],["Vive en","."],["Es","."],["Habla","."],["En su tiempo libre le gusta","."],["Su cumple es el","."]];
+const tasks={a:()=>`Student ${boss}: you are the employer. Read your job offer. Interview Student ${oth()} and tick the requirements.`,
+ b:()=>`Student ${oth()}: you are looking for a job. This is you! Answer Student ${boss}'s questions.`,
+ f:()=>"Useful phrases for your interview.",
+ d:()=>`Student ${boss}: do you give the job to Student ${oth()}? Then tell the class about the candidate.`};
+let boss="A";const oth=()=>boss==="A"?"B":"A";let view="a",lvl=1,of=0,ci=0,marks=[0,0,0,0,0],shown=false,choice=null;
+const main=document.getElementById("main"),task=document.getElementById("task");
+const pick=()=>{ci=Math.random()<.5?0:1;marks=[0,0,0,0,0];shown=false;choice=null};
+const ad=o=>`<article class="big" style="--c:var(--a)"><div class="bh"><div class="ic e">${o.ic}</div><div><span class="tag">Necesitas…</span><h2>${o.job}</h2><small>${o.where}</small></div></div>
+ <div class="req"><h3>Requisitos</h3>${reqs(o).map(([e,t],i)=>`<button class="rq" data-r="${i}"><span class="e">${e}</span><span>${t}</span><span class="mk ${marks[i]==1?"y":marks[i]==2?"n":""}">${marks[i]==1?"✓":marks[i]==2?"✗":""}</span></button>`).join("")}
+ <p class="hint">Click to tick ✓ or cross ✗.</p></div></article>`;
+const cv=c=>`<article class="big" style="--c:var(--b)"><div class="bh"><div class="ic e">${c.ic}</div><div><h2>Estudiante ${oth()}</h2></div></div>
+ <div class="rows">${facts(c,O[of]).map(([e,v,l])=>`<div><span class="e">${e}</span><span><i>${l}</i>${v}</span></div>`).join("")}</div></article>`;
+function render(){
+ const o=O[of],c=o.c[ci];
+ if(view==="a"){
+  main.innerHTML=`<div class="two">${ad(o)}<section class="box qs" style="--c:var(--lila)"><h2>${lvl===1?"Preguntas":"Make the questions"}<span class="en">${lvl===1?"Ask the candidate.":"Use the key words."}</span></h2>
+   ${Q.map(([q,k,e])=>`<p><span class="e">${e}</span>${lvl===1?q:k}</p>`).join("")}</section></div>`;
+  main.querySelectorAll(".rq").forEach(b=>b.onclick=()=>{const i=+b.dataset.r;marks[i]=(marks[i]+1)%3;render()});
+ }else if(view==="b"){
+  main.innerHTML=`<div class="one">${shown?`<div class="stack"><span class="chip" style="background:var(--b)">Student ${oth()} only</span>${cv(c)}<button class="col" style="--c:var(--b)" id="tg">Ocultar ficha</button></div>`:
+   `<div class="cover"><span class="e">📁</span><p>Student ${boss}: don't look!<small>Student ${oth()}: are you ready?</small></p><button class="col" style="--c:var(--b)" id="tg">Mostrar ficha</button></div>`}</div>`;
+  document.getElementById("tg").onclick=()=>{shown=!shown;render()};
+ }else if(view==="f"){
+  main.innerHTML=`<div class="ph">${F.map(([es,en,l,col])=>`<section class="box" style="--c:${col}"><h2>${es}<span class="en">${en}</span></h2>${l.map(([x,t])=>`<p>${x}<small class="tr">${t}</small></p>`).join("")}</section>`).join("")}</div>`;
+ }else{
+  const ok=oks(c,o),fits=ok.every(Boolean),fail=reqs(o).filter((r,i)=>!ok[i]).map(r=>r[2]+".").join(" ");
+  const v=choice===null?"":`<div class="verdict" style="background:${(choice===fits)?"var(--ok)":"var(--b)"}">${choice===fits?"✓ Good decision!":"✗ Look again!"} ${fits?"The candidate meets all the requirements.":"The candidate doesn't meet all the requirements."}</div>`;
+  main.innerHTML=`<div class="two">${choice===null?ad(o):cv(c)}<section class="box pres" style="--c:var(--ok)"><h2>¿Contratas al candidato?<span class="en">Decide. Then present the candidate.</span></h2>
+   <div class="dec"><button class="col" style="--c:var(--ok)" data-c="1">Sí, tiene el trabajo</button><button class="col" style="--c:var(--b)" data-c="0">No, no tiene el trabajo</button></div>${v}
+   <div id="fr">${true?frames.map(([a,b])=>`<p>${a} <i class="gap"></i>${b}</p>`).join(""):`<p>Talk about the candidate: name, age, country…</p>`}</div>
+   <button class="col" style="--c:var(--lila);margin-top:12px" id="ex">Ver ejemplo</button><div class="model" id="mod" hidden>${model(c,o)}</div></section></div>`;
+  main.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{choice=b.dataset.c==="1";render()});
+  const ex=document.getElementById("ex"),m=document.getElementById("mod");ex.onclick=()=>{m.hidden=!m.hidden;document.getElementById("fr").hidden=!m.hidden;ex.textContent=m.hidden?"Ver ejemplo":"Ocultar ejemplo"};
+ }
+ task.textContent=tasks[view]();
+ main.classList.remove("show");void main.offsetWidth;main.classList.add("show");
+ document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+ document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===lvl));
+ document.querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===of));
+}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;marks=[0,0,0,0,0];choice=null;render()});
+document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{of=+b.dataset.o;pick();view="a";render()});
+document.getElementById("sw").onclick=()=>{boss=oth();of=(of+1)%O.length;pick();view="a";render()};
+document.getElementById("new").onclick=()=>{ci=1-ci;marks=[0,0,0,0,0];shown=false;choice=null;view="b";render()};
+document.getElementById("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+pick();render();
+}
+</script>
+</body>
+</html>

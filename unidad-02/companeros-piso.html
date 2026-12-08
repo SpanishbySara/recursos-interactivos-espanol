@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compañeros de piso (Parejas)</title>
+<meta name="claude:search" content="Roleplay en parejas para la clase de español sobre rutinas diarias: dos futuros compañeros de piso se preguntan qué hacen durante el día y descubren qué tienen en común. Tarjetas de estudiante A y B grandes para proyectar, con horas e iconos, frases útiles para preguntar y comparar, y frases para completar. Tres parejas de personajes y dos niveles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, classroom roleplay projected on the board
+   IDEA two printed role cards handed out to two future flatmates, plus the agreement they sign
+   PICTURE the two cards side by side, each a routine timetable with big hanging times
+   COLOUR sunny yellow ground, cream cards, ink; Rol A blue, Rol B red, green for the agreement
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT short header, cards fill the screen, slim control bar underneath; stacks on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:#6b604f;--top:light-dark(#1d1a16,#f3ecdf);--a:#2459d6;--b:#e4352b;--ok:#13917f;--lila:#7b4fd6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;padding:clamp(12px,2vw,30px) max(3vw,16px);gap:clamp(10px,1.4vw,18px);overflow-x:clip}
+.e{font-family:var(--emo);font-weight:400}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;color:var(--top)}
+.sub{font-size:.55em;opacity:.75}
+h1{margin:0;font:800 clamp(32px,3.6vw,52px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+.task{margin:0;font-weight:800;font-size:clamp(16px,1.4vw,21px);max-width:62ch;text-wrap:balance}
+main{flex:1;display:grid;gap:clamp(12px,1.6vw,24px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+main.one{grid-template-columns:minmax(0,860px);justify-content:center;align-items:start}
+.card{background:var(--card);border:clamp(4px,.35vw,5px) solid var(--ink);border-radius:clamp(22px,2.4vw,40px);box-shadow:0 clamp(6px,.7vw,12px) 0 rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);padding:clamp(10px,1.6vh,20px) clamp(16px,2vw,28px);color:#fff;background:var(--c)}
+.av{font:clamp(26px,min(2.9vw,4.4vh),48px)/1 var(--emo);background:#fff;border-radius:50%;width:2em;height:2em;overflow:hidden;display:grid;place-items:center;flex:none;border:4px solid var(--ink)}
+.who{flex:1}
+.who .tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:.15em .8em;font-weight:800;font-size:clamp(14px,1.1vw,18px)}
+.who h2{margin:.05em 0 0;font:800 clamp(30px,min(3vw,5vh),54px)/1 "Baloo 2",sans-serif}
+.who .job{font-size:clamp(20px,1.8vw,30px)}
+.who p{margin:.2em 0 0;font-weight:800;font-size:clamp(15px,1.25vw,20px);line-height:1.25}
+.body{padding:clamp(8px,1.4vh,18px) clamp(16px,2vw,28px) clamp(12px,1.8vh,24px);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px);flex:1}
+.lbl{margin:0;font-weight:800;color:var(--mute);font-size:clamp(14px,1.1vw,17px)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(2px,.4vh,8px)}
+li{display:grid;grid-template-columns:5.6em 1.6em 1fr;align-items:center;gap:0 .55em;padding:.1em 0;border-bottom:2px dotted #d9cfbb;font-size:clamp(16px,min(1.5vw,2.5vh),25px)}
+li:last-child{border-bottom:0}
+.t{font:800 1.25em/.95 "Baloo 2",sans-serif;white-space:nowrap;color:var(--c)}
+.t .tod{font-size:.8em;margin-right:.3em;vertical-align:.05em}
+li .e{font-size:1.35em;line-height:1}
+.v{font-weight:800}
+.lv2 .v{visibility:hidden}
+.notes{background:color-mix(in srgb,var(--c) 11%,#fff);border:3px solid var(--c);border-radius:18px;padding:.6em .9em;display:grid;gap:.35em;font-weight:800;font-size:clamp(15px,min(1.25vw,2.1vh),20px);line-height:1.3}
+.notes div{display:grid;grid-template-columns:1.5em 1fr;gap:.4em}
+.agree{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800;font-size:clamp(14px,1.15vw,18px)}
+.agree span{background:var(--ink);color:#fff;border-radius:99px;padding:.3em .8em}
+.secret{font-weight:800;color:var(--mute);font-size:15px;margin:0}
+/* frases */
+.wide{grid-column:1/-1}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start}
+.box{background:var(--card);border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 rgba(0,0,0,.18);padding:clamp(14px,1.6vw,24px)}
+.box h2{margin:0 0 .4em;font:800 clamp(24px,2.2vw,36px)/1.05 "Baloo 2",sans-serif;color:var(--c)}
+.box h2 .en{display:block;font:800 .5em/1.3 Nunito,sans-serif;color:var(--mute)}
+.box p{margin:0;padding:.45em 0;border-bottom:2px dotted #d9cfbb;font-weight:800;font-size:clamp(19px,min(1.9vw,3.5vh),34px);line-height:1.25}
+.box p:last-child{border-bottom:0}
+.tr{display:block;font:700 .68em/1.3 Nunito,sans-serif;color:var(--mute);font-style:italic}
+/* acuerdo */
+.deal{--c:var(--ok)}
+.deal .row{display:grid;grid-template-columns:auto 1fr;gap:.2em .8em;align-items:center;padding:.6em 0;border-bottom:2px dotted #d9cfbb}
+.deal .row:last-child{border-bottom:0}
+.deal .row .e{font-size:clamp(40px,3.6vw,60px);grid-row:span 2}
+.deal .row b{font:800 clamp(16px,1.3vw,20px)/1.2 Nunito,sans-serif;color:var(--mute)}
+.deal .row span{font:800 clamp(24px,2.4vw,40px)/1.2 "Baloo 2",sans-serif}
+.gap{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--ok);margin:0 .1em}
+/* barra */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+button:active{translate:0 2px}
+[data-v][aria-pressed=true],[data-v][aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+button[aria-pressed=true]::before{content:"✓ "}
+.vA{background:var(--a);border-color:var(--a);color:#fff}.vA:hover{background:#1c47ad}
+.vB{background:var(--b);border-color:var(--b);color:#fff}.vB:hover{background:#c92a21}
+.vF{background:var(--lila);border-color:var(--lila);color:#fff}.vF:hover{background:#6440b5}
+.vD{background:var(--ok);border-color:var(--ok);color:#fff}.vD:hover{background:#0f7567}
+.vAB{background:#fff;}
+.lvb,.pb{background:var(--ink);color:#fff}.lvb:hover,.pb:hover{background:#3a342c}
+.lvb[aria-pressed=true],.pb[aria-pressed=true],.lvb[aria-pressed=true]:hover,.pb[aria-pressed=true]:hover{background:#ffc400;color:var(--ink)}
+.sep{width:2px;height:32px;background:var(--top);opacity:.25}
+.show{animation:in .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes in{from{scale:.97;opacity:.4}}
+@media(max-width:900px){.ph{grid-template-columns:1fr}}
+@media(max-width:700px){main{grid-template-columns:1fr}.sep{display:none}button{padding:0 13px;font-size:16px}li{grid-template-columns:4.8em 1.5em 1fr}}
+@media(prefers-reduced-motion:reduce){.show{animation:none}}
+.top{display:flex;align-items:center}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-2"><span class="arr">←</span>Volver a la unidad</a></nav>
+<header>
+  <h1>Compañeros de piso <span class="sub">(Parejas)</span></h1>
+  <p class="task" id="task">You are going to share a flat. Ask each other about your day. What do you have in common?</p>
+</header>
+<main id="main" aria-live="polite"></main>
+<nav class="bar" aria-label="Controles del profesor">
+  <button class="vAB" data-v="ab">Los dos</button>
+  <button class="vA" data-v="a">Estudiante A</button>
+  <button class="vB" data-v="b">Estudiante B</button>
+  <button class="vF" data-v="f">Frases útiles</button>
+  <button class="vD" data-v="d">En común</button>
+  <span class="sep"></span>
+  <button class="lvb" data-l="1">Nivel 1</button>
+  <button class="lvb" data-l="2">Nivel 2</button>
+  <span class="sep"></span>
+  <button class="pb" data-p="0">Pareja 1</button>
+  <button class="pb" data-p="1">Pareja 2</button>
+  <button class="pb" data-p="2">Pareja 3</button>
+  <span class="sep"></span>
+  <button id="fs">Pantalla completa</button>
+</nav>
+<script>
+{
+const M="☀️",T="🌅",N="🌙";
+const parejas=[
+ [
+  {av:"🦷",name:"A1",job:"Dentista",
+   r:[["6:00",M,"🛏️","levantarse"],["6:10",M,"🚿","ducharse"],["7:00",M,"🚌","coger el autobús"],["3:00",T,"🍝","comer"],["4:00",T,"🛒","hacer la compra"],["5:00",T,"🛋️","descansar"],["7:00",T,"📞","llamar a la familia"],["8:00",T,"🍲","cenar"],["10:00",N,"😴","acostarse"]]},
+  {av:"🎤",name:"B1",job:"Cantante",
+   r:[["10:30",M,"🛏️","levantarse"],["11:30",M,"☕","desayunar"],["3:00",T,"🍝","comer"],["4:00",T,"🎶","cantar"],["5:00",T,"🛋️","descansar"],["6:00",T,"🎧","escuchar música"],["8:00",T,"🍲","cenar"],["9:30",N,"🎤","trabajar"],["2:30",N,"😴","acostarse"]]}
+ ],
+ [
+  {av:"📰",name:"A2",job:"Periodista",
+   r:[["7:00",M,"🛏️","levantarse"],["7:15",M,"🗂️","organizar la casa"],["8:00",M,"💻","trabajar"],["1:30",T,"🍳","cocinar"],["2:00",T,"🍝","comer"],["3:00",T,"🛋️","descansar"],["8:30",T,"📞","llamar a la familia"],["10:30",N,"📖","leer"],["11:30",N,"😴","acostarse"]]},
+  {av:"🏅",name:"B2",job:"Deportista",
+   r:[["7:00",M,"🛏️","levantarse"],["7:30",M,"🏃","correr"],["8:30",M,"🚿","ducharse"],["9:00",M,"🏋️","ir al gimnasio"],["2:00",T,"🍝","comer"],["4:00",T,"📚","estudiar"],["6:00",T,"👫","quedar con amigos"],["8:30",T,"📞","llamar a la familia"],["11:00",N,"😴","acostarse"]]}
+ ],
+ [
+  {av:"🚕",name:"A3",job:"Taxista",
+   r:[["7:00",M,"🛏️","levantarse"],["7:30",M,"☕","desayunar"],["8:00",M,"🚕","conducir el taxi"],["2:30",T,"🍝","comer"],["5:00",T,"🧹","limpiar la casa"],["7:00",T,"👫","quedar con amigos"],["8:30",T,"🍲","cenar"],["9:30",N,"🎧","escuchar música"],["10:30",N,"😴","acostarse"]]},
+  {av:"🎨",name:"B3",job:"Artista",
+   r:[["9:30",M,"🛏️","levantarse"],["10:00",M,"☕","desayunar"],["10:30",M,"💻","trabajar"],["2:30",T,"🍝","comer"],["5:00",T,"🏃","hacer deporte"],["7:00",T,"👫","quedar con amigos"],["9:00",N,"🍲","cenar"],["9:30",N,"🎧","escuchar música"],["1:00",N,"😴","acostarse"]]}
+ ]
+];
+const frases=[
+ ["Preguntar","Asking",["¿A qué hora te levantas?","¿Cuándo te duchas?","¿A qué hora comes?","¿Qué haces por la tarde?","¿Y tú?"],"var(--a)"],
+ ["Explicar","Explaining",["Me levanto a las siete.","Me ducho por la mañana.","Trabajo de nueve a cinco.","Por la tarde hago deporte.","Me acuesto a las once."],"var(--b)"],
+ ["Comparar","Comparing",[["Yo también.","Me too."],["Yo no. Yo me levanto a las…","Not me. I get up at…"],["¡Igual que yo!","Same as me!"],["Los dos comemos a las dos.","We both have lunch at two."],["Yo me acuesto temprano, pero tú te acuestas tarde.","I go to bed early, but you go to bed late."]],"var(--ok)"]
+];
+const tasks={ab:"You are going to share a flat. Ask each other about your day. What do you have in common?",
+ a:"Student A: tell your partner about your day. Then ask about theirs.",b:"Student B: tell your partner about your day. Then ask about theirs.",
+ f:"Useful phrases for your conversation.",d:"What do you have in common? Complete the sentences together."};
+let view="ab",lvl=1,par=0;
+const main=document.getElementById("main"),task=document.getElementById("task");
+const role=(p,k)=>`<article class="card" style="--c:var(--${k})">
+ <div class="head"><div class="av">${p.av}</div><div class="who"><h2>Estudiante ${k.toUpperCase()}</h2><p class="job">${p.job}</p></div></div>
+ <div class="body">
+  <ol class="${lvl==2?"lv2":""}">${p.r.map(([h,d,e,v])=>`<li><span class="t"><span class="e tod" aria-hidden="true">${d}</span>${h}</span><span class="e" aria-hidden="true">${e}</span><span class="v">${v}</span></li>`).join("")}</ol>
+ </div></article>`;
+function render(){
+ const [A,B]=parejas[par];
+ main.className=view=="a"||view=="b"||view=="d"?"one":"";
+ if(view=="ab")main.innerHTML=role(A,"a")+role(B,"b");
+ else if(view=="a")main.innerHTML=role(A,"a");
+ else if(view=="b")main.innerHTML=role(B,"b");
+ else if(view=="f")main.innerHTML=`<div class="ph wide">${frases.map(([es,en,l,c])=>`<section class="box" style="--c:${c}"><h2>${es}<span class="en">${en}</span></h2>${l.map(x=>Array.isArray(x)?`<p>${x[0]}<small class="tr">${x[1]}</small></p>`:`<p>${x}</p>`).join("")}</section>`).join("")}</div>`;
+ else main.innerHTML=`<section class="box deal"><h2>¿Qué tenemos en común?<span class="en">Estudiante A y Estudiante B</span></h2>
+  <div class="row"><span class="e">🤝</span><b>Same thing, same time</b><span>Los dos <i class="gap"></i> a las <i class="gap"></i>.</span></div>
+  <div class="row"><span class="e">🤝</span><b>Same thing, same time</b><span>Los dos <i class="gap"></i> a las <i class="gap"></i>.</span></div>
+  <div class="row"><span class="e">↔️</span><b>Different</b><span>Yo <i class="gap"></i> a las <i class="gap"></i>, pero tú <i class="gap"></i> a las <i class="gap"></i>.</span></div>
+  <div class="row"><span class="e">🗣️</span><b>Tell the class about your partner</b><span>Él / Ella <i class="gap"></i> a las <i class="gap"></i>.</span></div></section>`;
+ task.textContent=tasks[view];
+ main.classList.add("show");setTimeout(()=>main.classList.remove("show"),320);
+ document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lvl));
+ document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p==par));
+ document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==view));
+}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;render()});
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{par=+b.dataset.p;render()});
+document.getElementById("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+render();
+}
+</script>
+</body>
+</html>

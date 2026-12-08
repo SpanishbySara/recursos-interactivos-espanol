@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi compañero de piso ideal</title>
+<meta name="claude:search" content="Actividad en grupo para la clase de español sobre rutinas diarias: cada alumno recibe una tarjeta de estudiante (A a D) con su rutina, pregunta a los demás y busca a la persona con la rutina más parecida. El objetivo común es que toda la clase encuentre a su compañero de piso ideal. Tarjetas para proyectar, frases útiles y frases para presentar. Para 4 alumnos, con dos grupos de cuatro tarjetas distintas y dos niveles: con verbos o solo con iconos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, classroom roleplay projected on the board
+   IDEA two printed role cards handed out to two future flatmates, plus the agreement they sign
+   PICTURE the two cards side by side, each a routine timetable with big hanging times
+   COLOUR sunny yellow ground, cream cards, ink; Rol A blue, Rol B red, green for the agreement
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT short header, cards fill the screen, slim control bar underneath; stacks on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:#6b604f;--top:light-dark(#1d1a16,#f3ecdf);--a:#2459d6;--b:#e4352b;--ok:#13917f;--lila:#7b4fd6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;padding:clamp(12px,2vw,30px) max(3vw,16px);gap:clamp(10px,1.4vw,18px);overflow-x:clip}
+.e{font-family:var(--emo);font-weight:400}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;color:var(--top)}
+.sub{font-size:.55em;opacity:.75}
+h1{margin:0;font:800 clamp(32px,3.6vw,52px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+.task{margin:0;font-weight:800;font-size:clamp(16px,1.4vw,21px);max-width:62ch;text-wrap:balance}
+main{flex:1;display:grid;gap:clamp(12px,1.6vw,24px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+main.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+main.four li{grid-template-columns:4.9em 1.4em 1fr;font-size:clamp(15px,min(1.2vw,2.4vh),22px)}
+main.four .who .job{font-size:clamp(18px,1.6vw,28px)}
+.who p{font-size:clamp(14px,1vw,17px)}
+main.four .notes{font-size:clamp(14px,min(1vw,2vh),18px)}
+main.four .av{font-size:clamp(22px,min(2vw,3.6vh),36px)}
+@media(max-width:1100px){main.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#letters{display:contents}
+.lt{background:var(--c);border-color:var(--c);color:#fff;min-width:48px;padding:0 10px}
+.lt:hover{background:var(--c);filter:brightness(.9)}
+.ph.sol{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.sol .box p{font-size:clamp(17px,1.5vw,24px)}
+main.four .who h2{font-size:clamp(22px,min(1.9vw,4vh),34px);white-space:nowrap}
+main.one{grid-template-columns:minmax(0,860px);justify-content:center;align-items:start}
+.card{background:var(--card);border:clamp(4px,.35vw,5px) solid var(--ink);border-radius:clamp(22px,2.4vw,40px);box-shadow:0 clamp(6px,.7vw,12px) 0 rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);padding:clamp(10px,1.6vh,20px) clamp(16px,2vw,28px);color:#fff;background:var(--c)}
+.av{font:clamp(26px,min(2.9vw,4.4vh),48px)/1 var(--emo);background:#fff;border-radius:50%;width:2em;height:2em;overflow:hidden;display:grid;place-items:center;flex:none;border:4px solid var(--ink)}
+.who{flex:1}
+.who .tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:.15em .8em;font-weight:800;font-size:clamp(14px,1.1vw,18px)}
+.who h2{margin:.05em 0 0;font:800 clamp(30px,min(3vw,5vh),54px)/1 "Baloo 2",sans-serif}
+.who .job{font-size:clamp(18px,1.6vw,28px)}
+.who p{margin:.2em 0 0;font-weight:800;font-size:clamp(15px,1.25vw,20px);line-height:1.25}
+.body{padding:clamp(8px,1.4vh,18px) clamp(16px,2vw,28px) clamp(12px,1.8vh,24px);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px);flex:1}
+.lbl{margin:0;font-weight:800;color:var(--mute);font-size:clamp(14px,1.1vw,17px)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(2px,.4vh,8px)}
+li{display:grid;grid-template-columns:5.6em 1.6em 1fr;align-items:center;gap:0 .55em;padding:.1em 0;border-bottom:2px dotted #d9cfbb;font-size:clamp(16px,min(1.5vw,2.5vh),25px)}
+li:last-child{border-bottom:0}
+.t{font:800 1.25em/.95 "Baloo 2",sans-serif;white-space:nowrap;color:var(--c)}
+.t .tod{font-size:.8em;margin-right:.3em;vertical-align:.05em}
+li .e{font-size:1.35em;line-height:1}
+.v{font-weight:800}
+.lv2 .v{visibility:hidden}
+.notes{background:color-mix(in srgb,var(--c) 11%,#fff);border:3px solid var(--c);border-radius:18px;padding:.6em .9em;display:grid;gap:.35em;font-weight:800;font-size:clamp(15px,min(1.25vw,2.1vh),20px);line-height:1.3}
+.notes div{display:grid;grid-template-columns:1.5em 1fr;gap:.4em}
+.agree{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800;font-size:clamp(14px,1.15vw,18px)}
+.agree span{background:var(--ink);color:#fff;border-radius:99px;padding:.3em .8em}
+.secret{font-weight:800;color:var(--mute);font-size:15px;margin:0}
+/* frases */
+.wide{grid-column:1/-1}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start}
+.box{background:var(--card);border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 rgba(0,0,0,.18);padding:clamp(14px,1.6vw,24px)}
+.box h2{margin:0 0 .4em;font:800 clamp(24px,2.2vw,36px)/1.05 "Baloo 2",sans-serif;color:var(--c)}
+.box h2 .en{display:block;font:800 .5em/1.3 Nunito,sans-serif;color:var(--mute)}
+.box p{margin:0;padding:.45em 0;border-bottom:2px dotted #d9cfbb;font-weight:800;font-size:clamp(19px,min(1.9vw,3.5vh),34px);line-height:1.25}
+.box p:last-child{border-bottom:0}
+/* acuerdo */
+.deal{--c:var(--ok)}
+.deal .row{display:grid;grid-template-columns:auto 1fr;gap:.2em .8em;align-items:center;padding:.6em 0;border-bottom:2px dotted #d9cfbb}
+.deal .row:last-child{border-bottom:0}
+.deal .row .e{font-size:clamp(40px,3.6vw,60px);grid-row:span 2}
+.deal .row b{font:800 clamp(16px,1.3vw,20px)/1.2 Nunito,sans-serif;color:var(--mute)}
+.deal .row span{font:800 clamp(24px,2.4vw,40px)/1.2 "Baloo 2",sans-serif}
+.gap{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--ok);margin:0 .1em}
+/* barra */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+button:active{translate:0 2px}
+[data-v][aria-pressed=true],[data-v][aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+button[aria-pressed=true]::before{content:"✓ "}
+.vA{background:var(--a);border-color:var(--a);color:#fff}.vA:hover{background:#1c47ad}
+.vB{background:var(--b);border-color:var(--b);color:#fff}.vB:hover{background:#c92a21}
+.vF{background:var(--lila);border-color:var(--lila);color:#fff}.vF:hover{background:#6440b5}
+.vD{background:var(--ok);border-color:var(--ok);color:#fff}.vD:hover{background:#0f7567}
+.vAB{background:#fff;}
+.lvb,.pb{background:var(--ink);color:#fff}.lvb:hover,.pb:hover{background:#3a342c}
+.lvb[aria-pressed=true],.pb[aria-pressed=true],.lvb[aria-pressed=true]:hover,.pb[aria-pressed=true]:hover{background:#ffc400;color:var(--ink)}
+.sep{width:2px;height:32px;background:var(--top);opacity:.25}
+.show{animation:in .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes in{from{scale:.97;opacity:.4}}
+@media(max-width:900px){.ph{grid-template-columns:1fr}}
+@media(max-width:700px){main,main.four{grid-template-columns:1fr}.sep{display:none}button{padding:0 13px;font-size:16px}li{grid-template-columns:4.8em 1.5em 1fr}}
+@media(prefers-reduced-motion:reduce){.show{animation:none}}
+.top{display:flex;align-items:center}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-2"><span class="arr">←</span>Volver a la unidad</a></nav>
+<header>
+  <h1>Mi compañero de piso ideal <span class="sub">(Grupo)</span></h1>
+  <p class="task" id="task">You are looking for a flatmate. Ask your classmates about their day and find the person with the most similar routine. Goal: everyone finds their ideal flatmate!</p>
+</header>
+<main id="main" aria-live="polite"></main>
+<nav class="bar" aria-label="Controles del profesor">
+  <button class="vAB" data-v="all">Todas</button>
+  <span id="letters"></span>
+  <button class="vF" data-v="f">Frases útiles</button>
+  <button class="vD" data-v="d">Objetivo</button>
+  <span class="sep"></span>
+  <button class="pb" data-s="1">Grupo 1</button>
+  <button class="pb" data-s="2">Grupo 2</button>
+  <span class="sep"></span>
+  <button class="lvb" data-l="1">Nivel 1</button>
+  <button class="lvb" data-l="2">Nivel 2</button>
+  <button id="fs">Pantalla completa</button>
+</nav>
+<script>
+{
+const M="☀️",T="🌅",N="🌙";
+const sets=[
+ [
+ {k:"A",av:"🛎️",c:"#2459d6",job:"Recepcionista",
+  r:[["6:30",M,"☕","desayunar"],["7:30",M,"💼","trabajar"],["2:00",T,"🍝","comer"],["6:00",T,"🎧","escuchar música"],["8:00",T,"🍲","cenar"],["9:00",N,"📞","llamar a la familia"],["10:00",N,"📖","leer"]],
+  x:[["6:30",M,"🛏️","levantarse"],["6:45",M,"🚿","ducharse"],["7:00",M,"☕","desayunar"],["7:30",M,"💼","trabajar"],["2:00",T,"🍝","comer"],["8:00",T,"🍲","cenar"],["9:30",N,"📖","leer"],["10:30",N,"😴","acostarse"]],
+  i:[["6:30",M,"🛏️","levantarse"],["6:45",M,"🚿","ducharse"],["7:15",M,"🚌","coger el autobús"],["2:00",T,"🍝","comer"],["6:00",T,"🏃","hacer deporte"],["8:00",T,"🍲","cenar"],["9:00",N,"📺","ver la tele"],["10:30",N,"😴","acostarse"]]},
+ {k:"B",av:"🎧",c:"#e4352b",job:"DJ",
+  r:[["11:00",M,"☕","desayunar"],["1:00",T,"🧹","limpiar la casa"],["3:00",T,"🍝","comer"],["5:00",T,"🛋️","descansar"],["7:30",T,"🍲","cenar"],["10:00",N,"💼","trabajar"],["1:30",N,"🎧","escuchar música"]],
+  x:[["10:30",M,"🛏️","levantarse"],["11:00",M,"☕","desayunar"],["11:30",M,"🚿","ducharse"],["3:00",T,"🍝","comer"],["5:00",T,"🛋️","descansar"],["10:00",N,"💼","trabajar"],["1:30",N,"🎧","escuchar música"],["2:30",N,"😴","acostarse"]],
+  i:[["10:30",M,"🛏️","levantarse"],["11:00",M,"☕","desayunar"],["1:00",T,"🧹","limpiar la casa"],["3:00",T,"🍝","comer"],["8:00",T,"🎧","ir al trabajo"],["2:00",N,"🏠","volver a casa"],["2:30",N,"😴","acostarse"]]},
+ {k:"C",av:"📊",c:"#13917f",job:"Contable",
+  r:[["6:30",M,"☕","desayunar"],["7:00",M,"🏃","correr"],["8:30",M,"💼","trabajar"],["1:30",T,"🍝","comer"],["8:00",T,"🍲","cenar"],["9:00",N,"📺","ver la tele"],["10:00",N,"📖","leer"]],
+  x:[["6:30",M,"🛏️","levantarse"],["7:00",M,"👕","vestirse"],["7:30",M,"☕","desayunar"],["8:30",M,"💼","trabajar"],["8:00",T,"🍲","cenar"],["9:00",N,"📺","ver la tele"],["9:30",N,"🚿","ducharse"],["10:30",N,"😴","acostarse"]],
+  i:[["6:30",M,"🛏️","levantarse"],["7:00",M,"🏋️","ir al gimnasio"],["8:00",M,"🚿","ducharse"],["8:30",M,"🚗","conducir al trabajo"],["8:00",T,"🍲","cenar"],["9:30",N,"📖","leer"],["10:30",N,"😴","acostarse"]]},
+ {k:"D",av:"🎸",c:"#7b4fd6",job:"Guitarrista",
+  r:[["11:00",M,"☕","desayunar"],["1:00",T,"📞","llamar a la familia"],["3:00",T,"🍝","comer"],["5:00",T,"🎸","tocar la guitarra"],["8:30",T,"🍲","cenar"],["9:00",N,"💼","trabajar"],["1:30",N,"🎧","escuchar música"]],
+  x:[["10:30",M,"🛏️","levantarse"],["11:00",M,"🚿","ducharse"],["11:30",M,"☕","desayunar"],["3:00",T,"🍝","comer"],["5:00",T,"🎸","tocar la guitarra"],["8:30",T,"🍲","cenar"],["9:00",N,"💼","trabajar"],["2:30",N,"😴","acostarse"]],
+  i:[["10:00",M,"🛏️","levantarse"],["11:00",M,"☕","desayunar"],["1:00",T,"🛒","hacer la compra"],["3:00",T,"🍝","comer"],["5:00",T,"🎸","tocar la guitarra"],["9:00",N,"💼","trabajar"],["1:30",N,"🎧","escuchar música"],["2:30",N,"😴","acostarse"]]}
+ ],
+ [
+ {k:"A",av:"💬",c:"#ff7a1a",job:"Intérprete",
+  r:[["8:15",M,"☕","desayunar"],["9:00",M,"💻","trabajar"],["1:30",T,"🍳","cocinar"],["6:00",T,"🚶","pasear"],["7:00",T,"🎧","escuchar música"],["9:00",N,"🍲","cenar"],["11:00",N,"📖","leer"]],
+  x:[["8:00",M,"🛏️","levantarse"],["8:15",M,"☕","desayunar"],["9:00",M,"💻","trabajar"],["1:30",T,"🍳","cocinar"],["6:00",T,"🚶","pasear"],["7:00",T,"🎧","escuchar música"],["9:00",N,"🍲","cenar"],["11:30",N,"😴","acostarse"]],
+  i:[["8:00",M,"🛏️","levantarse"],["8:15",M,"☕","desayunar"],["9:00",M,"💻","trabajar"],["1:30",T,"🍳","cocinar"],["6:00",T,"🚶","pasear"],["7:00",T,"🧘","hacer yoga"],["9:00",N,"🍲","cenar"],["11:30",N,"😴","acostarse"]]},
+ {k:"B",av:"🎨",c:"#0e8fb8",job:"Artista",
+  r:[["8:00",M,"☕","desayunar"],["9:00",M,"💻","trabajar"],["4:00",T,"📞","llamar a la familia"],["6:00",T,"🚶","pasear"],["8:00",T,"🍳","cocinar"],["9:00",N,"🍲","cenar"],["10:00",N,"📺","ver la tele"]],
+  x:[["7:45",M,"🛏️","levantarse"],["9:00",M,"💻","trabajar"],["4:00",T,"📞","llamar a la familia"],["6:00",T,"🚶","pasear"],["7:30",T,"🚿","ducharse"],["9:00",N,"🍲","cenar"],["10:00",N,"📺","ver la tele"],["11:00",N,"😴","acostarse"]],
+  i:[["7:45",M,"🛏️","levantarse"],["9:00",M,"💻","trabajar"],["3:30",T,"🍝","comer"],["4:00",T,"🛒","hacer la compra"],["6:00",T,"🚶","pasear"],["7:30",T,"🚿","ducharse"],["9:00",N,"🍲","cenar"],["10:00",N,"📺","ver la tele"],["11:00",N,"😴","acostarse"]]},
+ {k:"C",av:"📰",c:"#d6336c",job:"Periodista",
+  r:[["7:45",M,"☕","desayunar"],["8:30",M,"💼","trabajar"],["2:30",T,"🍝","comer"],["5:00",T,"✍️","escribir"],["7:00",T,"👫","quedar con amigos"],["10:00",N,"🍲","cenar"],["11:30",N,"📺","ver series"]],
+  x:[["7:30",M,"🛏️","levantarse"],["7:45",M,"☕","desayunar"],["8:00",M,"👕","vestirse"],["8:30",M,"💼","trabajar"],["2:30",T,"🍝","comer"],["5:00",T,"✍️","escribir"],["7:00",T,"👫","quedar con amigos"],["1:00",N,"😴","acostarse"]],
+  i:[["7:30",M,"🛏️","levantarse"],["7:45",M,"☕","desayunar"],["8:30",M,"🏢","ir a la oficina"],["2:30",T,"🍝","comer"],["5:00",T,"✍️","escribir"],["7:00",T,"👫","quedar con amigos"],["1:00",N,"😴","acostarse"]]},
+ {k:"D",av:"🦷",c:"#5c8a1f",job:"Dentista",
+  r:[["7:45",M,"☕","desayunar"],["8:15",M,"💼","trabajar"],["2:30",T,"🍝","comer"],["5:30",T,"🏃","correr"],["7:00",T,"👫","quedar con amigos"],["9:30",N,"🍳","cocinar"],["11:00",N,"🎧","escuchar música"]],
+  x:[["7:30",M,"🛏️","levantarse"],["7:40",M,"🚿","ducharse"],["8:15",M,"💼","trabajar"],["2:30",T,"🍝","comer"],["5:30",T,"🏃","correr"],["7:00",T,"👫","quedar con amigos"],["11:00",N,"🎧","escuchar música"],["1:30",N,"😴","acostarse"]],
+  i:[["7:30",M,"🛏️","levantarse"],["7:40",M,"🚿","ducharse"],["8:15",M,"🚇","coger el metro"],["2:30",T,"🍝","comer"],["5:30",T,"🏋️","ir al gimnasio"],["7:00",T,"👫","quedar con amigos"],["11:00",N,"📺","ver series"],["1:30",N,"😴","acostarse"]]}
+ ]
+];
+const frases=[
+ ["Preguntar","Asking",["¿A qué hora te levantas?","¿Cuándo te duchas?","¿A qué hora cenas?","¿Cuándo te acuestas?","¿Qué haces por la tarde?"],"var(--a)"],
+ ["Comparar","Comparing",[["Yo también.","Me too."],["Yo no. Yo me levanto a las…","Not me. I get up at…"],["¡Igual que yo!","Same as me!"],["Los dos cenamos a las ocho.","We both have dinner at eight."]],"var(--b)"],
+ ["Decidir","Deciding",[["¡Eres mi compañero ideal!","You are my ideal flatmate!"],["Tenemos mucho en común.","We have a lot in common."],["No somos compatibles.","We are not compatible."]],"var(--ok)"]
+];
+const tasks={all:"You are looking for a flatmate. Ask your classmates about their day and find the person with the most similar routine. Goal: everyone finds their ideal flatmate!",
+ one:"You are looking for a flatmate. Ask your classmates about their day. Who has the most similar routine?",
+ f:"Useful phrases for your conversation.",d:"Tell the class about your ideal flatmate."};
+let view="all",lvl=1,grp=1,vt="i";
+const main=document.getElementById("main"),task=document.getElementById("task"),letters=document.getElementById("letters");
+const gente=()=>sets[grp-1].map(p=>({...p,r:p[vt]}));
+const byK=k=>gente().find(p=>p.k==k);
+const card=p=>`<article class="card" style="--c:${p.c}">
+ <div class="head"><div class="av">${p.av}</div><div class="who"><h2>Estudiante ${p.k}</h2><p class="job">${p.job}</p></div></div>
+ <div class="body">
+  <ol class="${lvl==2?"lv2":""}">${p.r.map(([h,d,e,v])=>`<li><span class="t"><span class="e tod" aria-hidden="true">${d}</span>${h}</span><span class="e" aria-hidden="true">${e}</span><span class="v">${v}</span></li>`).join("")}</ol>
+ </div></article>`;
+const phrase=x=>Array.isArray(x)?`<p>${x[0]}<small class="tr">${x[1]}</small></p>`:`<p>${x}</p>`;
+function common(a,b){return a.r.filter(x=>b.r.some(y=>y[0]==x[0]&&y[3]==x[3])).map(x=>`${x[3]} (${x[0]})`)}
+function render(){
+ const act=gente();
+ letters.innerHTML=act.map(p=>`<button class="lt" style="--c:${p.c}" data-v="${p.k}">${p.k}</button>`).join(" ");
+ letters.querySelectorAll("button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+ const one=/^[A-D]$/.test(view);
+ main.className=one||view=="d"?"one":view=="all"?"four":"";
+ if(view=="all")main.innerHTML=act.map(card).join("");
+ else if(one)main.innerHTML=card(byK(view));
+ else if(view=="f")main.innerHTML=`<div class="ph wide">${frases.map(([es,en,l,c])=>`<section class="box" style="--c:${c}"><h2>${es}<span class="en">${en}</span></h2>${l.map(phrase).join("")}</section>`).join("")}</div>`;
+ else main.innerHTML=`<section class="box deal"><h2>Mi compañero de piso ideal</h2>
+  <div class="row"><span class="e">🏆</span><b>Who is it?</b><span>Mi compañero ideal es <i class="gap"></i>.</span></div>
+  <div class="row"><span class="e">🤝</span><b>What do you have in common?</b><span>Los dos <i class="gap"></i> a las <i class="gap"></i>.</span></div>
+  <div class="row"><span class="e">🗣️</span><b>Tell the class about him / her</b><span>Él / Ella <i class="gap"></i> a las <i class="gap"></i>.</span></div>
+  <div class="row"><span class="e">👎</span><b>Who is not compatible? Why?</b><span><i class="gap"></i> no es compatible porque <i class="gap"></i>.</span></div></section>`;
+ task.textContent=tasks[one?"one":view];
+ scrollTo(0,0);main.classList.add("show");setTimeout(()=>main.classList.remove("show"),320);
+ document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lvl));
+ document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==grp));
+ document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==vt));
+ document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==view));
+}
+document.querySelectorAll("nav>[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;render()});
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{grp=+b.dataset.s;render()});
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{vt=b.dataset.t;render()});
+document.getElementById("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+render();
+}
+</script>
+</body>
+</html>

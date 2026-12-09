@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas de preguntas: el desayuno</title>
+<meta name="claude:search" content="Barajador de tarjetas de preguntas de conversación sobre el desayuno para la clase de español, Unidad 3 La lista de la compra: ¿Qué desayunas normalmente?, ¿Prefieres café o té?, ¿Te gusta el pan con tomate? y más. Cada tarjeta lleva un dibujo de ayuda. Con ejemplo de respuesta y lista de vocabulario del desayuno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, classroom game projected on the board
+   IDEA a stack of printed question cards flicking past like a slot machine, stopped by the teacher's click
+   PICTURE the one large card, filling the screen
+   COLOUR sunny yellow ground, cream card, ink; red "answer", blue "ask a classmate", teal example
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT one screen: card fills the space, a slim bar of controls underneath; same on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:light-dark(#5b5141,#bdb2c9);--img:#13917f;--con:#e4352b;--fra:#2459d6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(12px,2.5vw,36px) max(3vw,16px);gap:clamp(10px,1.6vw,20px);overflow:hidden}
+.stage{flex:1;position:relative;cursor:pointer;outline:none;min-height:0}
+.card{position:absolute;inset:0;background:var(--card);border:clamp(4px,.4vw,6px) solid var(--ink);border-radius:clamp(24px,3vw,52px);box-shadow:0 clamp(6px,.8vw,14px) 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,36px);padding:clamp(56px,9vh,110px) clamp(20px,4vw,60px) clamp(24px,5vh,60px);text-align:center;overflow:hidden}
+.stage:focus-visible .card{outline:5px solid var(--fra);outline-offset:4px}
+.chip{position:absolute;top:clamp(14px,2.4vh,30px);left:clamp(14px,2vw,34px);color:#fff;font:800 clamp(17px,2vw,34px)/1 Nunito,sans-serif;padding:.4em 1em;border-radius:99px}
+.pic{font:clamp(60px,min(10vw,16vh),190px)/1 var(--emo);letter-spacing:-.05em;white-space:nowrap}
+.big{font:800 clamp(40px,min(7.4vw,12vh),150px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance;max-width:16ch}
+.big .alt{display:block;font-size:.62em;color:var(--mute);margin-top:.15em}
+.ans{background:var(--img);color:#fff;border-radius:.5em;padding:.3em .8em;font:800 clamp(22px,min(3.2vw,5.8vh),60px)/1.2 "Baloo 2",sans-serif;max-width:min(92%,30ch);text-wrap:balance}
+.q{font:800 clamp(26px,min(4.6vw,7.5vh),84px)/1.1 "Baloo 2",system-ui,sans-serif;color:var(--mute)}
+.msg{font:800 clamp(30px,min(5vw,8vh),90px)/1.1 "Baloo 2",system-ui,sans-serif;color:var(--mute);text-wrap:balance}
+.ans[hidden]{display:none}
+.spin .card{border-style:dashed}
+.spin .chip,.spin .big,.spin .pic{opacity:.88}
+.hint{position:absolute;right:clamp(14px,2vw,34px);top:clamp(16px,2.6vh,34px);font-weight:800;color:#5b5141;font-size:clamp(14px,1.3vw,20px)}
+.stop{animation:land .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{scale:.94}100%{scale:1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid var(--fra);outline-offset:2px}
+button:active{translate:0 2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:#1f9d55;border-color:#1f9d55;color:#fff;min-width:120px}
+.go:hover{background:#17804a}
+#del{background:#e4352b;border-color:#e4352b;color:#fff}#del:hover{background:#c92a21}
+#see{background:#9b6fd6;border-color:#9b6fd6;color:#fff}#see:hover{background:#8459c4}
+#reset{background:#7fd3f5;border-color:#7fd3f5;color:var(--ink)}#reset:hover{background:#5fc4ee}
+.chk{color:#fff}
+.chk[data-t=ans],.chk[data-t=ans]:hover{background:#f07c12;border-color:#f07c12}.chk[data-t=ask],.chk[data-t=ask]:hover{background:var(--fra);border-color:var(--fra)}
+.chk[aria-pressed=true]::before{content:'✓ '}
+.chk[data-t=ans][aria-pressed=true],.chk[data-t=ans][aria-pressed=true]:hover
+,.chk[data-t=ask][aria-pressed=true],.chk[data-t=ask][aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.lv,.lv:hover{background:#ffc400;color:var(--ink);border-color:#e0a800}
+.lv[aria-pressed=true],.lv[aria-pressed=true]:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lv[aria-pressed=true]::before{content:'✓ '}
+.sep{display:none;width:1px;height:32px;background:var(--ink);opacity:.25}
+@media(max-width:600px){.sep{display:none}button{padding:0 14px;font-size:16px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.stop{animation:none}}
+.voc{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:4vh 3vw;z-index:9}
+.voc[hidden]{display:none}
+.vbox{background:var(--card);color:var(--ink);border:5px solid var(--ink);border-radius:32px;padding:clamp(18px,3vw,40px);max-width:1100px;width:100%;max-height:100%;overflow:auto;position:relative}
+.vbox h2{font:800 clamp(28px,3.4vw,52px)/1 "Baloo 2",sans-serif;margin:0 0 .5em}
+.vbox ul{list-style:none;margin:0;padding:0;columns:3 230px;column-gap:28px}
+.vbox li{break-inside:avoid;padding:.28em 0;border-bottom:2px dashed #e8dfc8;font-size:clamp(17px,1.5vw,24px)}
+.vbox li b{font-weight:800}.vbox li span{color:#6b604f}
+.vbox li i{font-style:normal;font-family:var(--emo);margin-right:.35em}
+.vbox .x{position:absolute;top:16px;right:16px}
+#voc{background:#fff;}
+.top{display:flex;align-items:center}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-3"><span class="arr">←</span>Volver a la unidad</a></nav>
+<div class="stage" id="stage" tabindex="0" role="button" aria-label="Barajar o parar las tarjetas">
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+<div class="bar">
+  <button class="go" id="go">Barajar</button>
+  <button id="see">Ver ejemplo de respuesta</button>
+  <button id="del">Eliminar tarjeta</button>
+  <button id="reset" disabled>Recuperar todas</button>
+  <span class="sep"></span>
+  <button class="chk" data-t="ans" aria-pressed="false">Answer</button>
+  <button class="chk" data-t="ask" aria-pressed="false">Ask a classmate</button>
+  <span class="sep"></span>
+  <button id="voc">Vocabulario</button>
+  <button id="full">Pantalla completa</button>
+</div>
+<div class="voc" id="vocp" hidden><div class="vbox" role="dialog" aria-label="Vocabulario del desayuno"><button class="x" id="vocx">Cerrar</button><h2>Vocabulario del desayuno</h2><ul><li><i>🍪</i><b>las galletas</b> <span>· biscuits</span></li><li><i>🥞</i><b>las tortitas</b> <span>· pancakes</span></li><li><i>🍅</i><b>los tomates</b> <span>· tomatoes</span></li><li><i>🥑</i><b>el aguacate</b> <span>· avocado</span></li><li><i>🥛</i><b>la leche</b> <span>· milk</span></li><li><i>🍞</i><b>las tostadas</b> <span>· toast</span></li><li><i>🍊</i><b>el zumo de naranja</b> <span>· orange juice</span></li><li><i>🧈</i><b>la mantequilla</b> <span>· butter</span></li><li><i>🥐</i><b>el cruasán</b> <span>· croissant</span></li><li><i>🍳</i><b>los huevos fritos</b> <span>· fried eggs</span></li><li><i>🍵</i><b>el té</b> <span>· tea</span></li><li><i>🍖</i><b>el jamón</b> <span>· ham</span></li><li><i>🍓</i><b>la fruta</b> <span>· fruit</span></li><li><i>🧇</i><b>el gofre</b> <span>· waffle</span></li><li><i>🥣</i><b>los cereales</b> <span>· cereal</span></li><li><i>🦃</i><b>el pavo</b> <span>· turkey (sliced)</span></li><li><i>🍫</i><b>el chocolate</b> <span>· chocolate</span></li><li><i>🥤</i><b>el batido de fresa</b> <span>· strawberry milkshake</span></li><li><i>🍯</i><b>la mermelada</b> <span>· jam</span></li><li><i>☕</i><b>el café</b> <span>· coffee</span></li><li><i>☕</i><b>el café con leche</b> <span>· white coffee</span></li><li><i>🥖</i><b>el pan</b> <span>· bread</span></li><li><i>🍅</i><b>el pan con tomate</b> <span>· bread with tomato</span></li><li><i>🫒</i><b>el aceite de oliva</b> <span>· olive oil</span></li><li><i>🥢</i><b>los churros</b> <span>· churros</span></li><li><i>🧁</i><b>las magdalenas</b> <span>· muffins</span></li><li><i>🥐</i><b>la bollería</b> <span>· pastries</span></li><li><i>🥄</i><b>el yogur</b> <span>· yogurt</span></li><li><i>🧀</i><b>el queso</b> <span>· cheese</span></li><li><i>🧂</i><b>el azúcar</b> <span>· sugar</span></li></ul></div></div>
+<script>
+{
+// [pregunta, variante (opcional), imagen, ejemplo de respuesta, palabra clave (nivel 3)]
+const Q=[
+['¿Qué desayunas normalmente?','','🍞☕','Normalmente desayuno tostadas con mantequilla y un café con leche.','Desayuno'],
+['¿A qué hora desayunas?','','⏰🥣','Desayuno a las siete y media, antes de ir a trabajar.','Hora'],
+['¿Dónde desayunas?','','🏠🪑','Entre semana desayuno en casa, en la cocina. Los domingos, en una cafetería.','Lugar'],
+['¿Prefieres café o té?','','☕🍵','Prefiero el té. Me gusta el té con leche y sin azúcar.','Café o té'],
+['¿Cómo te gusta el café?','','☕🥛','Me gusta el café con leche y con un poco de azúcar.','Café'],
+['¿Desayunas dulce o salado?','','🥐🍳','Entre semana, dulce: galletas o un cruasán. Los sábados, salado: huevos fritos con jamón.','Dulce o salado'],
+['¿Qué desayunas los fines de semana?','','🥞🍓','Los domingos hago tortitas con fruta y chocolate.','Fin de semana'],
+['¿Cuál es tu desayuno favorito?','','😋🥑','Mi desayuno favorito es una tostada con aguacate y tomate.','Desayuno favorito'],
+['¿Qué bebes por la mañana?','','🍊🥤','Bebo un zumo de naranja y un café.','Bebida'],
+['¿Desayunas solo o con tu familia?','¿Desayunas sola o con tu familia?','👨‍👩‍👧🍽️','Entre semana desayuno sola. Los fines de semana, con mi pareja.','Compañía'],
+['¿Cómo es un desayuno típico en tu país?','','🌍🍽️','En Irlanda el desayuno típico es salado: huevos, salchichas, beicon y tostadas.','Desayuno típico'],
+['¿Te gusta el pan con tomate?','','🍅🥖','Sí, me encanta: pan tostado con tomate, aceite de oliva y un poco de sal.','Pan con tomate'],
+['¿Comes fruta en el desayuno?','','🍌🍓','Sí, como un plátano o un yogur con fresas.','Fruta'],
+['¿Qué no te gusta desayunar?','','🙅🥣','No me gustan los cereales. Son muy dulces.','No me gusta'],
+['¿Cuánto tiempo tienes para desayunar?','','⏱️☕','Tengo diez minutos. Desayuno muy rápido.','Tiempo'],
+['¿Qué compras para el desayuno?','','🛒🧾','Compro un paquete de galletas, un cartón de leche y un bote de mermelada.','La compra'],
+['¿Qué desayunas cuando estás de vacaciones?','','🏖️🥐','En el hotel desayuno de todo: cruasanes, huevos, queso, fruta y zumo.','Vacaciones'],
+['¿Qué leche prefieres?','','🥛🌾','Prefiero la leche de avena. No bebo leche de vaca.','Leche'],
+['¿Desayunas en casa o fuera?','','🏠☕','Desayuno en casa, pero a veces compro un café y un cruasán cerca del trabajo.','Casa o fuera'],
+['¿Prefieres un desayuno grande o pequeño?','','🍳🥞','Prefiero un desayuno pequeño: un café y una tostada con queso.','Grande o pequeño']
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const K={ans:['Answer the question','#f07c12'],ask:['Ask a classmate','var(--fra)']};
+const MEM=6;
+let out=new Set(),lvl=1,types=new Set(),cur=null,timer=null,spinning=false,last=[];
+const pool=()=>Q.map((_,i)=>i).filter(i=>!out.has(i));
+const make=()=>{const P=pool(),L=last.filter(i=>P.includes(i)).slice(0,Math.max(0,Math.min(MEM,P.length-1)));let i;do i=rnd(P);while(L.includes(i));return{i,t:rnd(types.size?[...types]:['ans','ask'])}};
+const html=c=>{const[q,alt,img,ex,kw]=Q[c.i];
+  if(lvl===3)return '<span class="chip" style="background:var(--ink)">Make a question</span><span class="hint" id="hint"></span>'+
+    '<div class="pic">'+img+'</div><div class="big">'+esc(kw)+'</div><div class="q">Make a question.</div>'+
+    '<div class="ans" id="ans" hidden>✅ '+esc(q)+(alt?' / '+esc(alt):'')+'</div>';
+  const[kl,kc]=K[c.t];
+  return '<span class="chip" style="background:'+kc+'">'+kl+'</span><span class="hint" id="hint"></span>'+
+  (lvl===1?'<div class="pic">'+img+'</div>':'')+'<div class="big">'+esc(q)+(alt?'<span class="alt">'+esc(alt)+'</span>':'')+'</div>'+
+  '<div class="ans" id="ans" hidden>💬 '+esc(ex)+'</div>'};
+const seeTxt=()=>lvl===3?'Ver respuesta':'Ver ejemplo de respuesta';
+const paint=(c,hint)=>{if(!c){const n=pool().length;$('card').innerHTML='<div class="msg">'+'Tarjeta eliminada'+'</div>';sync();return}$('card').innerHTML=html(c);$('hint').textContent=hint;sync()};
+const sync=()=>{const n=pool().length;$('del').disabled=spinning||!cur;$('see').disabled=spinning||!cur;$('go').disabled=!n;$('reset').disabled=!out.size};
+const start=()=>{if(spinning||!pool().length)return;spinning=true;$('stage').classList.add('spin');$('go').textContent='¡Parar!';$('see').disabled=true;
+  const loop=()=>{cur=make();paint(cur,'Clic para parar');timer=setTimeout(loop,110)};loop()};
+const stop=()=>{if(!spinning)return;clearTimeout(timer);spinning=false;$('stage').classList.remove('spin');paint(cur,'Clic para barajar');
+  last=[cur.i,...last].slice(0,MEM);const c=$('card');c.classList.remove('stop');void c.offsetWidth;c.classList.add('stop');
+  $('go').textContent='Barajar';sync();$('see').textContent=seeTxt()};
+const toggle=()=>spinning?stop():start();
+$('stage').onclick=toggle;$('go').onclick=toggle;
+$('stage').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();toggle()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('vocp').hidden=true;if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&$('vocp').hidden){e.preventDefault();toggle()}});
+$('del').onclick=()=>{if(spinning||!cur)return;out.add(cur.i);cur=null;paint(null)};
+$('reset').onclick=()=>{out.clear();if(!spinning&&!cur){cur=make();paint(cur,'Clic para barajar')}sync()};
+$('see').onclick=()=>{const a=$('ans');if(!a)return;a.hidden=!a.hidden;$('see').textContent=a.hidden?seeTxt():(lvl===3?'Ocultar respuesta':'Ocultar ejemplo')};
+document.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(types.has(t))types.delete(t);else types.add(t);b.setAttribute('aria-pressed',types.has(t))});
+$('voc').onclick=()=>{$('vocp').hidden=false};$('vocx').onclick=()=>{$('vocp').hidden=true};$('vocp').onclick=e=>{if(e.target.id==='vocp')$('vocp').hidden=true};
+$('full').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+cur={i:0,t:'ans'};paint(cur,'Clic para barajar');
+}
+</script>
+</body>
+</html>

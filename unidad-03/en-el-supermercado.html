@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En el supermercado</title>
+<meta name="claude:search" content="Roleplay para la clase de español, Unidad 3 La lista de la compra: el estudiante es el cliente y compra lo que hay en su lista (botella, lata, paquete, bote, cartón, bolsa, docena, kilo). Modo guiado con la lista escrita y el diálogo paso a paso con huecos; modo libre solo con dibujos y una situación. Cuatro listas, grande para proyectar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, classroom roleplay projected on the board
+   IDEA a handwritten shopping list on lined paper, next to the customer's script
+   PICTURE the list as a paper card with big product pictures and container badges
+   COLOUR sunny yellow ground, cream cards, ink; list green, dialogue blue, situation lilac
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT short header, cards fill the screen, slim control bar underneath; stacks on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:#6b604f;--top:light-dark(#1d1a16,#f3ecdf);--a:#2459d6;--b:#e4352b;--ok:#13917f;--lila:#7b4fd6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;padding:clamp(12px,2vw,30px) max(3vw,16px);gap:clamp(10px,1.4vw,18px);overflow-x:clip}
+.e{font-family:var(--emo);font-weight:400}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;color:var(--top)}
+.sub{font-size:.55em;opacity:.75}
+h1{margin:0;font:800 clamp(32px,3.6vw,52px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+.task{margin:0;font-weight:800;font-size:clamp(16px,1.4vw,21px);max-width:62ch;text-wrap:balance}
+main{flex:1;display:grid;gap:clamp(12px,1.6vw,24px);grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:stretch}
+main.free{grid-template-columns:minmax(0,1fr)}
+.card{background:var(--card);border:clamp(4px,.35vw,5px) solid var(--ink);border-radius:clamp(22px,2.4vw,40px);box-shadow:0 clamp(6px,.7vw,12px) 0 rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);padding:clamp(10px,1.6vh,18px) clamp(16px,2vw,28px);color:#fff;background:var(--c)}
+.av{font:clamp(24px,min(2.6vw,4vh),42px)/1 var(--emo);background:#fff;border-radius:50%;width:1.9em;height:1.9em;display:grid;place-items:center;flex:none;border:4px solid var(--ink)}
+.head h2{margin:0;font:800 clamp(26px,min(2.6vw,4.4vh),44px)/1 "Baloo 2",sans-serif}
+.head p{margin:.15em 0 0;font-weight:800;font-size:clamp(14px,1.15vw,18px);opacity:.92}
+.body{padding:clamp(8px,1.4vh,18px) clamp(16px,2vw,28px) clamp(12px,1.8vh,24px);display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px);flex:1}
+.sit{background:color-mix(in srgb,var(--lila) 10%,#fff);border:3px solid var(--lila);border-radius:18px;padding:.5em .9em;font-weight:800;font-size:clamp(15px,min(1.3vw,2.2vh),21px);line-height:1.3;display:flex;gap:.6em;align-items:center}
+.sit .e{font-size:1.6em}
+/* lista */
+.list{list-style:none;margin:0;padding:0;display:grid}
+.list li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.7em;padding:.2em 0;border-bottom:2px dotted #d9cfbb;font-weight:800;font-size:clamp(17px,min(1.65vw,2.5vh),28px);line-height:1.15}
+.list li:last-child{border-bottom:0}
+.list .w b{color:var(--ok)}
+.pic{position:relative;width:2.1em;height:2.1em;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 9%,#fff);border:3px solid var(--ink);border-radius:.55em;font:1.3em/1 var(--emo)}
+.bd{position:absolute;right:-.45em;bottom:-.4em;background:#fff;border:2.5px solid var(--ink);border-radius:99px;font:.48em/1 var(--emo);padding:.2em .25em;white-space:nowrap}
+.bd svg{display:block;width:1.15em;height:1.15em}
+.bd.tx{font:800 .38em/1 Nunito,sans-serif;padding:.32em .4em}
+.qty{position:absolute;left:-.4em;top:-.4em;background:var(--ink);color:#fff;border-radius:99px;font:800 .4em/1 Nunito,sans-serif;padding:.3em .45em}
+/* diálogo */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4px,.8vh,10px)}
+.steps li{display:grid;grid-template-columns:2.2em 1fr;gap:.2em .7em;align-items:center;padding:.3em .6em;border-radius:16px;border:3px solid transparent;cursor:pointer;opacity:.38;transition:opacity .2s,background .2s}
+.steps li.done{opacity:.75}
+.steps li.on{opacity:1;border-color:var(--a);background:color-mix(in srgb,var(--a) 8%,#fff)}
+.steps .n{grid-row:span 2;width:2.2em;height:2.2em;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font:800 clamp(16px,1.3vw,22px)/1 "Baloo 2",sans-serif}
+.steps li.done .n{background:var(--ok)}
+.steps .en{font-weight:800;color:var(--mute);font-size:clamp(13px,1vw,16px)}
+.steps .es{font:800 clamp(19px,min(1.9vw,2.9vh),32px)/1.15 "Baloo 2",sans-serif}
+.gap{display:inline-block;min-width:4.5em;border-bottom:4px solid var(--a);margin:0 .15em;translate:0 -.15em}
+.nav2{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+/* libre */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(120px,13vw,200px),1fr));gap:clamp(14px,2vw,30px);padding:clamp(10px,2vh,24px) 4px;flex:1;align-content:center}
+.grid .pic{width:100%;height:auto;aspect-ratio:1;font-size:clamp(56px,min(7vw,11vh),120px);border-width:4px;border-radius:.3em;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.grid .bd{right:-.15em;bottom:-.15em;font-size:.42em}
+.grid .bd.tx{font-size:.24em}
+.grid .qty{left:-.12em;top:-.12em;font-size:.26em}
+.free .sit{font-size:clamp(17px,min(1.7vw,2.8vh),28px)}
+/* barra */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+button:active{translate:0 2px}
+button:disabled{opacity:.4;cursor:default}
+.lvb,.pb{background:var(--ink);color:#fff}.lvb:hover,.pb:hover{background:#3a342c}
+.lvb[aria-pressed=true],.pb[aria-pressed=true],.lvb[aria-pressed=true]:hover,.pb[aria-pressed=true]:hover{background:#ffc400;color:var(--ink)}
+button[aria-pressed=true]::before{content:"✓ "}
+.vA{background:var(--a);border-color:var(--a);color:#fff}.vA:hover{background:#1c47ad}
+.sep{width:2px;height:32px;background:var(--top);opacity:.25}
+.show{animation:in .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes in{from{scale:.97;opacity:.4}}
+@media(max-width:800px){main{grid-template-columns:1fr}.sep{display:none}}
+@media(prefers-reduced-motion:reduce){.show{animation:none}.steps li{transition:none}}
+.top{display:flex;align-items:center}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-3"><span class="arr">←</span>Volver a la unidad</a></nav>
+<header>
+  <h1>En el supermercado <span class="sub">(Roleplay)</span></h1>
+  <p class="task" id="task"></p>
+</header>
+<main id="main" aria-live="polite"></main>
+<nav class="bar" aria-label="Controles del profesor">
+  <button class="lvb" data-m="g">Guiado</button>
+  <button class="lvb" data-m="l">Libre</button>
+  <span class="sep"></span>
+  <button class="pb" data-p="0">Lista 1</button>
+  <button class="pb" data-p="1">Lista 2</button>
+  <button class="pb" data-p="2">Lista 3</button>
+  <button class="pb" data-p="3">Lista 4</button>
+  <span class="sep"></span>
+  <button id="fs">Pantalla completa</button>
+</nav>
+<script>
+{
+// envases: icono o texto para la etiqueta
+const ENV={botella:"🍾",botellin:"<svg viewBox=\"0 0 40 40\" width=\"1em\" height=\"1em\"><rect x=\"17\" y=\"3\" width=\"6\" height=\"4\" rx=\"1\" fill=\"#d4a017\"/><path d=\"M17 7 h6 v6 Q28 16 28 22 V35 Q28 37 26 37 H14 Q12 37 12 35 V22 Q12 16 17 13 Z\" fill=\"#8a4b14\" stroke=\"#3d2206\" stroke-width=\"2\"/><rect x=\"14\" y=\"23\" width=\"12\" height=\"8\" rx=\"1.5\" fill=\"#f4e3b5\"/></svg>",saco:"<svg viewBox=\"0 0 40 40\" width=\"1em\" height=\"1em\"><path d=\"M13 9 Q20 5 27 9 L25 13 Q33 20 33 30 Q33 37 20 37 Q7 37 7 30 Q7 20 15 13 Z\" fill=\"#c9a36b\" stroke=\"#5b4122\" stroke-width=\"2.5\"/><path d=\"M14 13 Q20 15 26 13\" stroke=\"#5b4122\" stroke-width=\"3\" fill=\"none\"/><path d=\"M12 24 h16 M11 29 h18\" stroke=\"#a9834b\" stroke-width=\"1.5\"/></svg>",ud:"",lata:"🥫",paquete:"📦",bote:"🫙",carton:"🧃",bolsa:"🛍️",docena:"12",kilo:"1 kg",medio:"½ kg",barra:""};
+// [producto, envase, cantidad, texto (el envase va entre asteriscos)]
+const listas=[
+ {ico:"🎉",sit:"Tonight there is a party at your place. Buy everything for your friends.",
+  it:[["🍷","botella",2,"dos *botellas* de vino"],["🍺","botellin",6,"seis *botellines* de cerveza"],["🥔","saco",1,"un *saco* de patatas"],["🧀","medio",1,"*medio kilo* de queso"],["🦃","ud",1,"un pavo"],["🍇","kilo",1,"un *kilo* de uvas"]]},
+ {ico:"🌅",sit:"Your fridge is empty. Buy breakfast for the whole week.",
+  it:[["🥛","carton",2,"dos *cartones* de leche"],["🥚","docena",1,"una *docena* de huevos"],["☕","paquete",1,"un *paquete* de café"],["🍓","bote",1,"un *bote* de mermelada"],["🥖","barra",1,"una *barra* de pan"],["🍊","kilo",1,"un *kilo* de naranjas"]]},
+ {ico:"🍝",sit:"You are cooking pasta for four friends tonight.",
+  it:[["🍝","paquete",2,"dos *paquetes* de espaguetis"],["🍅","lata",2,"dos *latas* de tomate"],["🫒","botella",1,"una *botella* de aceite de oliva"],["🧅","kilo",1,"un *kilo* de cebollas"],["🥬","bolsa",1,"una *bolsa* de ensalada"],["💧","botella",2,"dos *botellas* de agua"]]},
+ {ico:"⛰️",sit:"Tomorrow you are going on a picnic in the mountains.",
+  it:[["🥖","barra",2,"dos *barras* de pan"],["🐟","lata",3,"tres *latas* de atún"],["🍪","paquete",1,"un *paquete* de galletas"],["🍊","carton",1,"un *cartón* de zumo de naranja"],["🍎","kilo",1,"un *kilo* de manzanas"],["🫒","bote",1,"un *bote* de aceitunas"]]}
+];
+const G="<span class='gap'></span>";
+const pasos=[
+ ["Greet the shopkeeper.","Hola, buenos días."],
+ ["Ask for something on your list.","Quiero "+G+", por favor."],
+ ["Ask if they have something.","¿Tiene "+G+"?"],
+ ["Ask for the rest of your list.","También quiero "+G+"."],
+ ["Ask the price.","¿Cuánto es?"],
+ ["Finish and say goodbye.","Nada más, gracias. ¡Adiós!"]
+];
+const TASK={g:"You are the customer. Buy everything on your list. Follow the dialogue step by step.",
+            l:"You are the customer. Look at the pictures and buy everything. Be ready for surprises!"};
+let modo="g",li=0,paso=0;
+const $=s=>document.querySelector(s),main=$("#main");
+const pic=([p,c,n])=>{const b=ENV[c];return `<span class="pic e">${p}${n>1?`<span class="qty">×${n}</span>`:""}${b?`<span class="bd${/^[0-9½]/.test(b)?" tx":""}">${b}</span>`:""}</span>`};
+const word=t=>t.replace(/\*(.+?)\*/g,"<b>$1</b>");
+const sit=l=>`<div class="sit"><span class="e">${l.ico}</span><span>${l.sit}</span></div>`;
+function render(){
+ const l=listas[li];
+ $("#task").textContent=TASK[modo];
+ document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===modo));
+ document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===li));
+ if(modo==="g"){
+  main.className="";
+  main.innerHTML=`
+  <section class="card show" style="--c:var(--ok)">
+   <div class="head"><span class="av e">📝</span><div><h2>Tu lista de la compra</h2><p>Your shopping list</p></div></div>
+   <div class="body">${sit(l)}<ul class="list">${l.it.map(i=>`<li>${pic(i)}<span class="w">${word(i[3])}</span></li>`).join("")}</ul></div>
+  </section>
+  <section class="card show" style="--c:var(--a)">
+   <div class="head"><span class="av e">💬</span><div><h2>Tú eres el cliente</h2><p>Your part of the dialogue</p></div></div>
+   <div class="body"><ol class="steps">${pasos.map((s,k)=>`<li data-k="${k}" class="${k===paso?"on":k<paso?"done":""}"><span class="n">${k<paso?"✓":k+1}</span><span class="en">${s[0]}</span><span class="es">${s[1]}</span></li>`).join("")}</ol>
+   <div class="nav2"><button id="prev" ${paso===0?"disabled":""}>← Paso anterior</button><button class="vA" id="next" ${paso===pasos.length-1?"disabled":""}>Siguiente paso →</button><button id="rst">Empezar otra vez</button></div></div>
+  </section>`;
+ }else{
+  main.className="free";
+  main.innerHTML=`
+  <section class="card show" style="--c:var(--ok)">
+   <div class="head"><span class="av e">🛒</span><div><h2>Tu lista de la compra</h2><p>No words, only pictures</p></div></div>
+   <div class="body">${sit(l)}<div class="grid">${l.it.map(i=>pic(i)).join("")}</div></div>
+  </section>`;
+ }
+}
+main.addEventListener("click",e=>{
+ const s=e.target.closest(".steps li");
+ if(s){paso=+s.dataset.k;render();return}
+ if(e.target.id==="next"&&paso<pasos.length-1){paso++;render()}
+ if(e.target.id==="prev"&&paso>0){paso--;render()}
+ if(e.target.id==="rst"){paso=0;render()}
+});
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{modo=b.dataset.m;render()});
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{li=+b.dataset.p;paso=0;render()});
+document.addEventListener("keydown",e=>{if(modo!=="g")return;if(e.key==="ArrowRight"&&paso<pasos.length-1){paso++;render()}if(e.key==="ArrowLeft"&&paso>0){paso--;render()}});
+document.getElementById("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+render();
+}
+</script>
+</body>
+</html>

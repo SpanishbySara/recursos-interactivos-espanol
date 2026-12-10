@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>En el supermercado</title>
-<meta name="claude:search" content="Roleplay para la clase de español, Unidad 3 La lista de la compra: el estudiante es el cliente y compra lo que hay en su lista (botella, lata, paquete, bote, cartón, bolsa, docena, kilo). Modo guiado con la lista escrita y el diálogo paso a paso con huecos; modo libre solo con dibujos y una situación. Cuatro listas, grande para proyectar.">
+<meta name="claude:search" content="Roleplay para la clase de español, Unidad 3 La lista de la compra: papel de cliente, de cajero o los dos (parejas); el cliente compra lo que hay en su lista (botella, lata, paquete, bote, cartón, bolsa, docena, kilo). Modo guiado con la lista escrita y el diálogo paso a paso con huecos; modo libre solo con dibujos y una situación. Cuatro listas, grande para proyectar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
@@ -76,7 +76,28 @@ button[aria-pressed=true]::before{content:"✓ "}
 .sep{width:2px;height:32px;background:var(--top);opacity:.25}
 .show{animation:in .3s cubic-bezier(.3,1.5,.5,1)}
 @keyframes in{from{scale:.97;opacity:.4}}
-@media(max-width:800px){main{grid-template-columns:1fr}.sep{display:none}}
+main.three{grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr)}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:.15em .8em;font-weight:800;font-size:clamp(13px,1vw,16px);margin-bottom:.2em}
+.price li{grid-template-columns:auto 1fr auto}
+.price .w b{color:var(--b)}
+.pr{font:800 1.1em/1 "Baloo 2",sans-serif;color:var(--b);white-space:nowrap}
+.no{display:inline-block;background:var(--b);color:#fff;border-radius:99px;padding:.25em .7em;font:800 .75em/1 Nunito,sans-serif}
+.price li.off .w{text-decoration:line-through;text-decoration-thickness:3px;color:var(--mute)}
+.off .pic{opacity:.45;filter:grayscale(.8)}
+.tile{display:grid;gap:.5em;justify-items:center}
+.tile .pr{font-size:clamp(22px,2.2vw,36px)}
+.steps li.cj .n{background:var(--b)}
+.steps li.cj.on{border-color:var(--b);background:color-mix(in srgb,var(--b) 7%,#fff)}
+.steps.both{gap:clamp(2px,.4vh,6px)}
+.steps.both li{padding:.15em .5em}
+.steps.both li:not(.on) .en{display:none}
+.steps.both .es{font-size:clamp(16px,min(1.4vw,2.1vh),26px)}
+.steps.both .n{width:1.8em;height:1.8em;font-size:clamp(14px,1.1vw,18px)}
+.three .nav2 button{padding:0 10px}
+.steps.both .en{font-size:clamp(12px,.85vw,14px)}
+.three .list li{font-size:clamp(15px,min(1.3vw,2.3vh),24px)}
+@media(max-width:1100px){main.three{grid-template-columns:1fr 1fr}main.three>:last-child{grid-column:1/-1}}
+@media(max-width:800px){main,main.three{grid-template-columns:1fr}.sep{display:none}}
 @media(prefers-reduced-motion:reduce){.show{animation:none}.steps li{transition:none}}
 .top{display:flex;align-items:center}
 .back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
@@ -93,6 +114,10 @@ button[aria-pressed=true]::before{content:"✓ "}
 </header>
 <main id="main" aria-live="polite"></main>
 <nav class="bar" aria-label="Controles del profesor">
+  <button class="lvb" data-r="c">Cliente</button>
+  <button class="lvb" data-r="j">Cajero</button>
+  <button class="lvb" data-r="a">Los dos</button>
+  <span class="sep"></span>
   <button class="lvb" data-m="g">Guiado</button>
   <button class="lvb" data-m="l">Libre</button>
   <span class="sep"></span>
@@ -107,69 +132,97 @@ button[aria-pressed=true]::before{content:"✓ "}
 {
 // envases: icono o texto para la etiqueta
 const ENV={botella:"🍾",botellin:"<svg viewBox=\"0 0 40 40\" width=\"1em\" height=\"1em\"><rect x=\"17\" y=\"3\" width=\"6\" height=\"4\" rx=\"1\" fill=\"#d4a017\"/><path d=\"M17 7 h6 v6 Q28 16 28 22 V35 Q28 37 26 37 H14 Q12 37 12 35 V22 Q12 16 17 13 Z\" fill=\"#8a4b14\" stroke=\"#3d2206\" stroke-width=\"2\"/><rect x=\"14\" y=\"23\" width=\"12\" height=\"8\" rx=\"1.5\" fill=\"#f4e3b5\"/></svg>",saco:"<svg viewBox=\"0 0 40 40\" width=\"1em\" height=\"1em\"><path d=\"M13 9 Q20 5 27 9 L25 13 Q33 20 33 30 Q33 37 20 37 Q7 37 7 30 Q7 20 15 13 Z\" fill=\"#c9a36b\" stroke=\"#5b4122\" stroke-width=\"2.5\"/><path d=\"M14 13 Q20 15 26 13\" stroke=\"#5b4122\" stroke-width=\"3\" fill=\"none\"/><path d=\"M12 24 h16 M11 29 h18\" stroke=\"#a9834b\" stroke-width=\"1.5\"/></svg>",ud:"",lata:"🥫",paquete:"📦",bote:"🫙",carton:"🧃",bolsa:"🛍️",docena:"12",kilo:"1 kg",medio:"½ kg",barra:""};
-// [producto, envase, cantidad, texto (el envase va entre asteriscos)]
+// [producto, envase, cantidad, texto de la lista, texto del precio (una unidad), precio]
+// agotado: índice del producto que «no hay» (sorpresa para el cajero)
 const listas=[
- {ico:"🎉",sit:"Tonight there is a party at your place. Buy everything for your friends.",
-  it:[["🍷","botella",2,"dos *botellas* de vino"],["🍺","botellin",6,"seis *botellines* de cerveza"],["🥔","saco",1,"un *saco* de patatas"],["🧀","medio",1,"*medio kilo* de queso"],["🦃","ud",1,"un pavo"],["🍇","kilo",1,"un *kilo* de uvas"]]},
- {ico:"🌅",sit:"Your fridge is empty. Buy breakfast for the whole week.",
-  it:[["🥛","carton",2,"dos *cartones* de leche"],["🥚","docena",1,"una *docena* de huevos"],["☕","paquete",1,"un *paquete* de café"],["🍓","bote",1,"un *bote* de mermelada"],["🥖","barra",1,"una *barra* de pan"],["🍊","kilo",1,"un *kilo* de naranjas"]]},
- {ico:"🍝",sit:"You are cooking pasta for four friends tonight.",
-  it:[["🍝","paquete",2,"dos *paquetes* de espaguetis"],["🍅","lata",2,"dos *latas* de tomate"],["🫒","botella",1,"una *botella* de aceite de oliva"],["🧅","kilo",1,"un *kilo* de cebollas"],["🥬","bolsa",1,"una *bolsa* de ensalada"],["💧","botella",2,"dos *botellas* de agua"]]},
- {ico:"⛰️",sit:"Tomorrow you are going on a picnic in the mountains.",
-  it:[["🥖","barra",2,"dos *barras* de pan"],["🐟","lata",3,"tres *latas* de atún"],["🍪","paquete",1,"un *paquete* de galletas"],["🍊","carton",1,"un *cartón* de zumo de naranja"],["🍎","kilo",1,"un *kilo* de manzanas"],["🫒","bote",1,"un *bote* de aceitunas"]]}
+ {ico:"🎉",sit:"Tonight there is a party at your place. Buy everything for your friends.",no:3,
+  it:[["🍷","botella",2,"dos *botellas* de vino","la *botella* de vino","5 €"],["🍺","botellin",6,"seis *botellines* de cerveza","el *botellín* de cerveza","1 €"],["🥔","saco",1,"un *saco* de patatas","el *saco* de patatas","4 €"],["🧀","medio",1,"*medio kilo* de queso","el *medio kilo* de queso","6,50 €"],["🦃","ud",1,"un pavo","el pavo","20 €"],["🍇","kilo",1,"un *kilo* de uvas","el *kilo* de uvas","3 €"]]},
+ {ico:"🌅",sit:"Your fridge is empty. Buy breakfast for the whole week.",no:3,
+  it:[["🥛","carton",2,"dos *cartones* de leche","el *cartón* de leche","1 €"],["🥚","docena",1,"una *docena* de huevos","la *docena* de huevos","3 €"],["☕","paquete",1,"un *paquete* de café","el *paquete* de café","3,50 €"],["🍓","bote",1,"un *bote* de mermelada","el *bote* de mermelada","2 €"],["🥖","barra",1,"una *barra* de pan","la *barra* de pan","1 €"],["🍊","kilo",1,"un *kilo* de naranjas","el *kilo* de naranjas","2 €"]]},
+ {ico:"🍝",sit:"You are cooking pasta for four friends tonight.",no:4,
+  it:[["🍝","paquete",2,"dos *paquetes* de espaguetis","el *paquete* de espaguetis","1 €"],["🍅","lata",2,"dos *latas* de tomate","la *lata* de tomate","1 €"],["🫒","botella",1,"una *botella* de aceite de oliva","la *botella* de aceite","7,50 €"],["🧅","kilo",1,"un *kilo* de cebollas","el *kilo* de cebollas","2 €"],["🥬","bolsa",1,"una *bolsa* de ensalada","la *bolsa* de ensalada","2 €"],["💧","botella",2,"dos *botellas* de agua","la *botella* de agua","1 €"]]},
+ {ico:"⛰️",sit:"Tomorrow you are going on a picnic in the mountains.",no:1,
+  it:[["🥖","barra",2,"dos *barras* de pan","la *barra* de pan","1 €"],["🐟","lata",3,"tres *latas* de atún","la *lata* de atún","2 €"],["🍪","paquete",1,"un *paquete* de galletas","el *paquete* de galletas","2 €"],["🍊","carton",1,"un *cartón* de zumo de naranja","el *cartón* de zumo","2 €"],["🍎","kilo",1,"un *kilo* de manzanas","el *kilo* de manzanas","3 €"],["🫒","bote",1,"un *bote* de aceitunas","el *bote* de aceitunas","2 €"]]}
 ];
 const G="<span class='gap'></span>";
-const pasos=[
- ["Greet the shopkeeper.","Hola, buenos días."],
- ["Ask for something on your list.","Quiero "+G+", por favor."],
- ["Ask if they have something.","¿Tiene "+G+"?"],
- ["Ask for the rest of your list.","También quiero "+G+"."],
- ["Ask the price.","¿Cuánto es?"],
- ["Finish and say goodbye.","Nada más, gracias. ¡Adiós!"]
+// diálogo completo: [papel, instrucción, frase]  (c = cliente, j = cajero)
+const dialogo=[
+ ["c","Greet the cashier.","Hola, buenos días."],
+ ["j","Greet the customer and ask what they want.","Hola, buenos días. ¿Qué quiere?"],
+ ["c","Ask for something on your list.","Quiero "+G+", por favor."],
+ ["j","Give it and ask if they want more.","Aquí tiene. ¿Algo más?"],
+ ["c","Ask if they have something.","¿Tiene "+G+"?"],
+ ["j","Say if you have it or not.","Sí, aquí tiene. / No, lo siento, no hay."],
+ ["c","Ask for the rest of your list.","También quiero "+G+"."],
+ ["j","Ask if they want anything else.","Muy bien. ¿Algo más?"],
+ ["c","Say no and ask the price.","Nada más, gracias. ¿Cuánto es?"],
+ ["j","Say the price.","Son "+G+" euros."],
+ ["c","Pay and say goodbye.","Aquí tiene. ¡Adiós!"],
+ ["j","Say thank you and goodbye.","Gracias. ¡Adiós!"]
 ];
-const TASK={g:"You are the customer. Buy everything on your list. Follow the dialogue step by step.",
-            l:"You are the customer. Look at the pictures and buy everything. Be ready for surprises!"};
-let modo="g",li=0,paso=0;
+const TASK={
+ c:{g:"You are the customer. Buy everything on your list. Follow the dialogue step by step.",
+    l:"You are the customer. Look at the pictures and buy everything. Be ready for surprises!"},
+ j:{g:"You are the cashier. Serve the customer and say the prices. Follow the dialogue step by step.",
+    l:"You are the cashier. Serve the customer and say the prices. Something is sold out!"},
+ a:{g:"Student A is the customer and Student B is the cashier. Follow the dialogue step by step.",
+    l:"Student A is the customer and Student B is the cashier. Buy and sell everything on the list."}};
+let rol="c",modo="g",li=0,paso=0;
 const $=s=>document.querySelector(s),main=$("#main");
-const pic=([p,c,n])=>{const b=ENV[c];return `<span class="pic e">${p}${n>1?`<span class="qty">×${n}</span>`:""}${b?`<span class="bd${/^[0-9½]/.test(b)?" tx":""}">${b}</span>`:""}</span>`};
+const pic=([p,c,n],q=true)=>{const b=ENV[c];return `<span class="pic e">${p}${q&&n>1?`<span class="qty">×${n}</span>`:""}${b?`<span class="bd${/^[0-9½]/.test(b)?" tx":""}">${b}</span>`:""}</span>`};
 const word=t=>t.replace(/\*(.+?)\*/g,"<b>$1</b>");
 const sit=l=>`<div class="sit"><span class="e">${l.ico}</span><span>${l.sit}</span></div>`;
+const head=(ic,h,p,tag)=>`<div class="head"><span class="av e">${ic}</span><div>${tag?`<span class="tag">${tag}</span>`:""}<h2>${h}</h2><p>${p}</p></div></div>`;
+const NO=`<span class="no">No hay</span>`;
+const lineas=()=>rol==="a"?dialogo:dialogo.filter(d=>d[0]===rol);
+function cardLista(l,tag){
+ return modo==="g"
+ ?`<section class="card show" style="--c:var(--ok)">${head("📝","Tu lista de la compra","Your shopping list",tag)}
+   <div class="body">${sit(l)}<ul class="list">${l.it.map(i=>`<li>${pic(i)}<span class="w">${word(i[3])}</span></li>`).join("")}</ul></div></section>`
+ :`<section class="card show" style="--c:var(--ok)">${head("🛒","Tu lista de la compra","No words, only pictures",tag)}
+   <div class="body">${sit(l)}<div class="grid">${l.it.map(i=>pic(i)).join("")}</div></div></section>`;
+}
+function cardPrecios(l,tag){
+ return modo==="g"
+ ?`<section class="card show" style="--c:var(--b)">${head("🏷️","Precios de hoy","Today's prices",tag)}
+   <div class="body"><ul class="list price">${l.it.map((i,k)=>`<li class="${k===l.no?"off":""}">${pic(i,false)}<span class="w">${word(i[4])}</span><span class="pr">${k===l.no?NO:i[5]}</span></li>`).join("")}</ul></div></section>`
+ :`<section class="card show" style="--c:var(--b)">${head("🏷️","Precios de hoy","Today's prices",tag)}
+   <div class="body"><div class="grid">${l.it.map((i,k)=>`<div class="tile${k===l.no?" off":""}">${pic(i,false)}<span class="pr">${k===l.no?NO:i[5]}</span></div>`).join("")}</div></div></section>`;
+}
+function cardDialogo(){
+ const L=lineas(),both=rol==="a";
+ const ic=both?"💬":rol==="c"?"🛍️":"🧾",h=both?"El diálogo":rol==="c"?"Tú eres el cliente":"Tú eres el cajero";
+ return `<section class="card show" style="--c:${rol==="j"?"var(--b)":"var(--a)"}">${head(ic,h,both?"A = customer · B = cashier":"Your part of the dialogue")}
+   <div class="body"><ol class="steps${both?" both":""}">${L.map((s,k)=>`<li data-k="${k}" class="${s[0]==="j"?"cj ":""}${k===paso?"on":k<paso?"done":""}"><span class="n">${k<paso?"✓":both?(s[0]==="c"?"A":"B"):k+1}</span><span class="en">${s[1]}</span><span class="es">${s[2]}</span></li>`).join("")}</ol>
+   <div class="nav2"><button id="prev" ${paso===0?"disabled":""}>← Paso anterior</button><button class="vA" id="next" ${paso===L.length-1?"disabled":""}>Siguiente paso →</button><button id="rst">Empezar otra vez</button></div></div></section>`;
+}
 function render(){
  const l=listas[li];
- $("#task").textContent=TASK[modo];
+ $("#task").textContent=TASK[rol][modo];
+ document.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===rol));
  document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===modo));
  document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===li));
+ const A=rol==="a"?"Estudiante A":"",B=rol==="a"?"Estudiante B":"";
  if(modo==="g"){
-  main.className="";
-  main.innerHTML=`
-  <section class="card show" style="--c:var(--ok)">
-   <div class="head"><span class="av e">📝</span><div><h2>Tu lista de la compra</h2><p>Your shopping list</p></div></div>
-   <div class="body">${sit(l)}<ul class="list">${l.it.map(i=>`<li>${pic(i)}<span class="w">${word(i[3])}</span></li>`).join("")}</ul></div>
-  </section>
-  <section class="card show" style="--c:var(--a)">
-   <div class="head"><span class="av e">💬</span><div><h2>Tú eres el cliente</h2><p>Your part of the dialogue</p></div></div>
-   <div class="body"><ol class="steps">${pasos.map((s,k)=>`<li data-k="${k}" class="${k===paso?"on":k<paso?"done":""}"><span class="n">${k<paso?"✓":k+1}</span><span class="en">${s[0]}</span><span class="es">${s[1]}</span></li>`).join("")}</ol>
-   <div class="nav2"><button id="prev" ${paso===0?"disabled":""}>← Paso anterior</button><button class="vA" id="next" ${paso===pasos.length-1?"disabled":""}>Siguiente paso →</button><button id="rst">Empezar otra vez</button></div></div>
-  </section>`;
+  main.className=rol==="a"?"three":"";
+  main.innerHTML=rol==="c"?cardLista(l)+cardDialogo():rol==="j"?cardPrecios(l)+cardDialogo():cardLista(l,A)+cardPrecios(l,B)+cardDialogo();
  }else{
-  main.className="free";
-  main.innerHTML=`
-  <section class="card show" style="--c:var(--ok)">
-   <div class="head"><span class="av e">🛒</span><div><h2>Tu lista de la compra</h2><p>No words, only pictures</p></div></div>
-   <div class="body">${sit(l)}<div class="grid">${l.it.map(i=>pic(i)).join("")}</div></div>
-  </section>`;
+  main.className=rol==="a"?"":"free";
+  main.innerHTML=rol==="c"?cardLista(l):rol==="j"?cardPrecios(l):cardLista(l,A)+cardPrecios(l,B);
  }
 }
+const go=k=>{const n=lineas().length;if(k>=0&&k<n){paso=k;render()}};
 main.addEventListener("click",e=>{
  const s=e.target.closest(".steps li");
- if(s){paso=+s.dataset.k;render();return}
- if(e.target.id==="next"&&paso<pasos.length-1){paso++;render()}
- if(e.target.id==="prev"&&paso>0){paso--;render()}
- if(e.target.id==="rst"){paso=0;render()}
+ if(s){go(+s.dataset.k);return}
+ if(e.target.id==="next")go(paso+1);
+ if(e.target.id==="prev")go(paso-1);
+ if(e.target.id==="rst")go(0);
 });
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{rol=b.dataset.r;paso=0;render()});
 document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{modo=b.dataset.m;render()});
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{li=+b.dataset.p;paso=0;render()});
-document.addEventListener("keydown",e=>{if(modo!=="g")return;if(e.key==="ArrowRight"&&paso<pasos.length-1){paso++;render()}if(e.key==="ArrowLeft"&&paso>0){paso--;render()}});
+document.addEventListener("keydown",e=>{if(modo!=="g")return;if(e.key==="ArrowRight")go(paso+1);if(e.key==="ArrowLeft")go(paso-1)});
 document.getElementById("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 render();
 }

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurante en clase</title>
+<meta name="claude:search" content="Actividad en grupo para la clase de español, Unidad 4 Bares y restaurantes, todo en presente: grupos de cuatro, un camarero y tres clientes, cada uno con una tarjeta de papel (Estudiante A a D) con su situación y frases útiles (¿Qué van a tomar?, Les recomiendo…, ¿Qué lleva…?, No como carne, ¿Nos trae la cuenta?). Cuatro pasos: llegar, pedir, problema sorpresa y pagar. Botón de problema sorpresa al azar (la comida está fría, falta un tenedor, la cuenta está mal…) y la carta para proyectar. Dos situaciones: cena de cumpleaños y tapas con amigos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, classroom roleplay projected on the board
+   IDEA four role cards dealt around a restaurant table, plus a surprise problem card the teacher turns over
+   PICTURE the four role cards side by side, a step strip above them
+   COLOUR sunny yellow ground, cream cards, ink; waiter red, customers blue/teal/lilac, surprise orange
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT short header, step strip, cards fill the screen, slim control bar underneath; stacks on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:#6b604f;--top:light-dark(#1d1a16,#f3ecdf);--a:#2459d6;--b:#e4352b;--ok:#13917f;--lila:#7b4fd6;--or:#f07a1a;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;padding:clamp(12px,2vw,30px) max(3vw,16px);gap:clamp(10px,1.4vw,18px);overflow-x:clip}
+.e{font-family:var(--emo);font-weight:400}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;color:var(--top)}
+.sub{font-size:.55em;opacity:.75}
+h1{margin:0;font:800 clamp(32px,3.6vw,52px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+.task{margin:0;font-weight:800;font-size:clamp(16px,1.4vw,21px);max-width:66ch;text-wrap:balance}
+/* pasos */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.steps button{width:100%;min-height:64px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.2em .7em;text-align:left;padding:.4em .9em;border-radius:20px;opacity:.6}
+.steps button[aria-pressed=true]{opacity:1;background:var(--card);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.steps button[aria-pressed=true]::before{content:none}
+.steps .n{grid-row:span 2;width:1.9em;height:1.9em;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 clamp(18px,1.4vw,24px)/1 "Baloo 2",sans-serif}
+.steps [aria-pressed=true] .n{background:var(--or)}
+.steps .es{font:800 clamp(17px,1.5vw,24px)/1.1 "Baloo 2",sans-serif}
+.steps .en{font-size:clamp(12px,.95vw,15px);color:var(--mute)}
+/* tarjetas */
+main{flex:1;display:grid;gap:clamp(12px,1.4vw,22px);grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.card{background:var(--card);border:clamp(4px,.35vw,5px) solid var(--ink);border-radius:clamp(22px,2.2vw,36px);box-shadow:0 clamp(6px,.7vw,12px) 0 rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:clamp(8px,1vw,14px);padding:clamp(10px,1.4vh,16px) clamp(14px,1.4vw,22px);color:#fff;background:var(--c)}
+.av{font:clamp(22px,min(2.2vw,3.6vh),38px)/1 var(--emo);background:#fff;border-radius:50%;width:1.9em;height:1.9em;display:grid;place-items:center;flex:none;border:4px solid var(--ink)}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:.15em .7em;font-weight:800;font-size:clamp(12px,.9vw,15px);margin-bottom:.15em}
+.head h2{margin:0;font:800 clamp(22px,min(2vw,3.6vh),36px)/1 "Baloo 2",sans-serif}
+.body{padding:clamp(10px,1.4vh,18px) clamp(14px,1.4vw,22px) clamp(12px,1.8vh,22px);display:flex;flex-direction:column;gap:clamp(8px,1.2vh,14px);flex:1}
+.sit{margin:0;font-weight:800;font-size:clamp(15px,min(1.25vw,2.2vh),21px);line-height:1.3}
+.lab{margin:.2em 0 0;font:800 clamp(13px,.95vw,15px)/1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.fr{list-style:none;margin:0;padding:0;display:grid;gap:.35em}
+.fr li{font:800 clamp(16px,min(1.35vw,2.3vh),24px)/1.15 "Baloo 2",sans-serif;padding:.25em .55em;border-radius:12px;background:color-mix(in srgb,var(--c) 9%,#fff)}
+/* barra */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+button:active{translate:0 2px}
+.pb{background:var(--ink);color:#fff}.pb:hover{background:#3a342c}
+.pb[aria-pressed=true],.pb[aria-pressed=true]:hover{background:#ffc400;color:var(--ink)}
+.pb[aria-pressed=true]::before{content:"✓ "}
+#sor{background:var(--or);border-color:var(--or);color:#fff}#sor:hover{background:#d4650c}
+#ver{background:var(--ok);border-color:var(--ok);color:#fff}#ver:hover{background:#0f7667}
+.sep{width:2px;height:32px;background:var(--top);opacity:.25}
+.show{animation:in .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes in{from{scale:.97;opacity:.4}}
+/* ventanas */
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:4vh 3vw;z-index:9}
+.pop[hidden]{display:none}
+.box{background:var(--card);color:var(--ink);border:5px solid var(--ink);border-radius:32px;padding:clamp(20px,3vw,44px);max-width:1000px;width:100%;max-height:100%;overflow:auto;position:relative;text-align:center}
+.box .x{position:absolute;top:16px;right:16px}
+.box .chip{display:inline-block;background:var(--or);color:#fff;border-radius:99px;padding:.35em 1em;font:800 clamp(16px,1.6vw,26px)/1 Nunito,sans-serif}
+.box .pic{font:clamp(70px,min(10vw,16vh),170px)/1 var(--emo);margin:.15em 0}
+.box .big{margin:0;font:800 clamp(36px,min(5.4vw,9vh),96px)/1.05 "Baloo 2",sans-serif;text-wrap:balance}
+.box .hint{margin:.6em auto 0;display:inline-block;background:var(--ok);color:#fff;border-radius:.5em;padding:.3em .8em;font:800 clamp(20px,min(2.6vw,4.6vh),44px)/1.2 "Baloo 2",sans-serif}
+.box .en{margin:.6em 0 0;font-weight:800;color:var(--mute);font-size:clamp(15px,1.3vw,20px)}
+.menu{text-align:left;columns:2 300px;column-gap:40px;margin-top:10px}
+.menu h3{margin:.4em 0 .2em;font:800 clamp(15px,1.2vw,19px)/1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);break-after:avoid}
+.menu p{margin:0;display:flex;justify-content:space-between;gap:1em;padding:.25em 0;border-bottom:2px dotted #d9cfbb;font-weight:800;font-size:clamp(17px,1.5vw,24px);break-inside:avoid}
+.menu p b{font:800 1.05em/1 "Baloo 2",sans-serif;color:var(--b);white-space:nowrap}
+.menu .ttl{margin:0;font:800 clamp(30px,3.4vw,52px)/1 "Baloo 2",sans-serif}
+@media(max-width:1000px){main{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){main,.steps{grid-template-columns:1fr}.sep{display:none}}
+@media(prefers-reduced-motion:reduce){.show{animation:none}}
+.top{display:flex;align-items:center}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-4"><span class="arr">←</span>Volver a la unidad</a></nav>
+<header>
+  <h1>Restaurante en clase <span class="sub">(Grupo)</span></h1>
+  <p class="task" id="task"></p>
+</header>
+<ol class="steps" id="steps" aria-label="Pasos"></ol>
+<main id="main" aria-live="polite"></main>
+<nav class="bar" aria-label="Controles del profesor">
+  <button class="pb" data-s="0">Cena de cumpleaños</button>
+  <button class="pb" data-s="1">Tapas con amigos</button>
+  <span class="sep"></span>
+  <button id="ver">Ver la carta</button>
+  <button id="sor">Problema sorpresa</button>
+  <span class="sep"></span>
+  <button id="fs">Pantalla completa</button>
+</nav>
+<div class="pop" id="popP" hidden><div class="box" role="dialog" aria-label="Problema sorpresa"><button class="x" data-close>Cerrar</button><div id="prob"></div><p style="margin-top:1.2em"><button id="otro">Otro problema</button></p></div></div>
+<div class="pop" id="popC" hidden><div class="box" role="dialog" aria-label="La carta"><button class="x" data-close>Cerrar</button><div id="carta"></div></div></div>
+<script>
+{
+const PASOS=[["Llegáis y saludáis","Arrive, greet and sit down."],["Pedís","Order drinks and food."],["¡Hay un problema!","The teacher shows a surprise problem. Solve it!"],["La cuenta","Ask for the bill and pay."]];
+// situaciones: carta + cuatro papeles [dibujo, nombre, color, situación (en inglés), frases útiles]
+const SIT=[
+ {nombre:"Cena de cumpleaños",task:"Groups of four: one waiter and three customers at a birthday dinner. Read your card and follow the four steps.",
+  carta:{nombre:"Restaurante Casa Lola",sec:[["Primeros",[["Ensalada mixta","6 €"],["Gazpacho","5 €"],["Macarrones con tomate","6 €"]]],["Segundos",[["Paella","12 €"],["Pollo asado","10 €"],["Merluza a la plancha","11 €"],["Verduras a la plancha","8 €"]]],["Para beber",[["Agua","2 €"],["Refresco","2,50 €"],["Copa de vino","3 €"]]],["Postres",[["Tarta de queso","4 €"],["Flan","3,50 €"],["Fruta del día","3 €"]]]]},
+  roles:[
+   ["🧑‍🍳","Camarero/a","var(--b)","You are the waiter. Today there is no paella. Recommend the merluza: it is the speciality of the house.",["¿Qué van a tomar?","Les recomiendo la merluza.","Lo siento, hoy no hay…","¿Algo más?"]],
+   ["🎂","Cliente 1","var(--a)","It is your birthday! You want paella and a big dessert. At the end you pay for everyone.",["Hoy es mi cumpleaños.","¿Hay paella?","Para mí…, por favor.","¿Nos trae la cuenta?"]],
+   ["🥦","Cliente 2","var(--ok)","You are vegetarian: you don't eat meat or fish. Ask what the dishes have.",["¿Qué lleva…?","No como carne ni pescado.","¿Tiene algo vegetariano?","Pues quiero…"]],
+   ["💧","Cliente 3","var(--lila)","You don't drink alcohol and you don't like fish. You are very hungry.",["Tengo mucha hambre.","No bebo alcohol.","¿Me trae agua sin gas?","No me gusta el pescado."]]]},
+ {nombre:"Tapas con amigos",task:"Groups of four: one waiter and three friends in a busy tapas bar. Read your card and follow the four steps.",
+  carta:{nombre:"Bar La Plaza",sec:[["Para beber",[["Agua","1,50 €"],["Refresco","2 €"],["Caña","2,20 €"]]],["Tapas",[["Tortilla de patatas","4 €"],["Patatas bravas","4,50 €"],["Croquetas","5 €"],["Calamares","6,50 €"],["Gambas al ajillo","7 €"]]],["Postres",[["Helado","3 €"],["Flan","3,50 €"]]]]},
+  roles:[
+   ["🧑‍🍳","Camarero/a","var(--b)","You are the waiter. The bar is full and you are very busy. Today there are no gambas.",["Un momento, por favor.","¿Qué les pongo?","Hoy no hay gambas.","Ahora mismo."]],
+   ["🪙","Cliente 1","var(--a)","You have only 8 €. Ask the prices before you order.",["¿Cuánto cuesta…?","Solo tengo ocho euros.","Una caña, por favor.","¿Cuánto es?"]],
+   ["🌶️","Cliente 2","var(--ok)","You love spicy food and seafood. You really want gambas.",["¿Hay gambas?","Me encanta la comida picante.","¿Las bravas pican?","Entonces quiero…"]],
+   ["🍽️","Cliente 3","var(--lila)","You want to share everything. Order three tapas for the group.",["¿Compartimos?","Para todos, por favor.","Una ración de…","¡Qué rico!"]]]}
+];
+// problemas sorpresa: [dibujo, problema, frase de ayuda, explicación]
+const PROB=[
+ ["🥶","La comida está fría.","Perdone, la sopa está fría.","The food is cold."],
+ ["🍴","Falta un tenedor.","¿Me trae un tenedor, por favor?","There is no fork."],
+ ["🔄","El plato no es el correcto.","Perdone, yo no pido esto. Yo quiero…","This is not your dish."],
+ ["🧾","La cuenta está mal.","Perdone, aquí hay un error.","The bill is wrong."],
+ ["🧂","La comida no tiene sal.","¿Me trae la sal, por favor?","The food has no salt."],
+ ["⏰","La comida tarda mucho.","Perdone, ¿falta mucho?","The food is very late."],
+ ["🥵","La comida pica mucho.","¡Esto pica mucho! ¿Me trae agua?","The food is too spicy."],
+ ["💳","El bar no acepta tarjeta.","¿Puedo pagar con tarjeta? / Lo siento, solo efectivo.","You can't pay by card."]
+];
+let si=0,paso=0,ult=-1;
+const $=id=>document.getElementById(id);
+function render(){
+ const s=SIT[si];
+ $("task").textContent=s.task;
+ document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===si));
+ $("steps").innerHTML=PASOS.map((p,k)=>`<li><button data-k="${k}" aria-pressed="${k===paso}"><span class="n">${k+1}</span><span class="es">${p[0]}</span><span class="en">${p[1]}</span></button></li>`).join("");
+ $("main").innerHTML=s.roles.map((r,k)=>`<section class="card show" style="--c:${r[2]}"><div class="head"><span class="av e">${r[0]}</span><div><span class="tag">Estudiante ${"ABCD"[k]}</span><h2>${r[1]}</h2></div></div>
+  <div class="body"><p class="sit">${r[3]}</p><p class="lab">Frases útiles</p><ul class="fr">${r[4].map(f=>`<li>${f}</li>`).join("")}</ul></div></section>`).join("");
+ const c=s.carta;
+ $("carta").innerHTML=`<p class="ttl">${c.nombre}</p><div class="menu">${c.sec.map(([t,it])=>`<h3>${t}</h3>${it.map(([n,p])=>`<p><span>${n}</span><b>${p}</b></p>`).join("")}`).join("")}</div>`;
+}
+function problema(){
+ let i;do i=Math.floor(Math.random()*PROB.length);while(i===ult&&PROB.length>1);ult=i;
+ const p=PROB[i];
+ $("prob").innerHTML=`<span class="chip">¡Problema!</span><div class="pic">${p[0]}</div><p class="big">${p[1]}</p><span class="hint">💬 ${p[2]}</span><p class="en">${p[3]}</p>`;
+ $("popP").hidden=false;
+}
+$("steps").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;paso=+b.dataset.k;render();if(paso===2)problema()});
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{si=+b.dataset.s;paso=0;render()});
+$("sor").onclick=()=>{paso=2;render();problema()};
+$("otro").onclick=problema;
+$("ver").onclick=()=>{$("popC").hidden=false};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{b.closest(".pop").hidden=true});
+document.querySelectorAll(".pop").forEach(p=>p.onclick=e=>{if(e.target===p)p.hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".pop").forEach(p=>p.hidden=true)});
+$("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+render();
+}
+</script>
+</body>
+</html>

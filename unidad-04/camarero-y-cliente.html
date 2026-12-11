@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camarero y cliente</title>
+<meta name="claude:search" content="Roleplay en parejas para la clase de español, Unidad 4 Bares y restaurantes, todo en presente: papel de cliente, de camarero o los dos; el cliente tiene una misión y pide con la carta (¿Qué va a tomar?, Para mí…, ¿Qué lleva…?, ¿Me trae la cuenta?); el camarero sabe qué lleva cada plato y qué plato no hay hoy. Modo guiado con la carta escrita y el diálogo paso a paso con huecos; modo libre solo con dibujos, precios y la misión. Tres cartas: bar de tapas, restaurante con menú y cafetería. Grande para proyectar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, classroom roleplay projected on the board
+   IDEA a restaurant menu on the table, next to the customer's or the waiter's script
+   PICTURE the menu as a paper card with big dish pictures and prices
+   COLOUR sunny yellow ground, cream cards, ink; menu green, customer blue, waiter red, mission lilac
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT short header, cards fill the screen, slim control bar underneath; stacks on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:#6b604f;--top:light-dark(#1d1a16,#f3ecdf);--a:#2459d6;--b:#e4352b;--ok:#13917f;--lila:#7b4fd6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;padding:clamp(12px,2vw,30px) max(3vw,16px);gap:clamp(10px,1.4vw,18px);overflow-x:clip}
+.e{font-family:var(--emo);font-weight:400}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;color:var(--top)}
+.sub{font-size:.55em;opacity:.75}
+h1{margin:0;font:800 clamp(32px,3.6vw,52px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+.task{margin:0;font-weight:800;font-size:clamp(16px,1.4vw,21px);max-width:62ch;text-wrap:balance}
+main{flex:1;display:grid;gap:clamp(12px,1.6vw,24px);grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:stretch}
+main.free{grid-template-columns:minmax(0,1fr)}
+main.three{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+.card{background:var(--card);border:clamp(4px,.35vw,5px) solid var(--ink);border-radius:clamp(22px,2.4vw,40px);box-shadow:0 clamp(6px,.7vw,12px) 0 rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);padding:clamp(10px,1.6vh,18px) clamp(16px,2vw,28px);color:#fff;background:var(--c)}
+.av{font:clamp(24px,min(2.6vw,4vh),42px)/1 var(--emo);background:#fff;border-radius:50%;width:1.9em;height:1.9em;display:grid;place-items:center;flex:none;border:4px solid var(--ink)}
+.head h2{margin:0;font:800 clamp(26px,min(2.6vw,4.4vh),44px)/1 "Baloo 2",sans-serif}
+.head p{margin:.15em 0 0;font-weight:800;font-size:clamp(14px,1.15vw,18px);opacity:.92}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:.15em .8em;font-weight:800;font-size:clamp(13px,1vw,16px);margin-bottom:.2em}
+.body{padding:clamp(8px,1.4vh,18px) clamp(16px,2vw,28px) clamp(12px,1.8vh,24px);display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px);flex:1}
+.sit{background:color-mix(in srgb,var(--lila) 10%,#fff);border:3px solid var(--lila);border-radius:18px;padding:.5em .9em;font-weight:800;font-size:clamp(15px,min(1.3vw,2.2vh),21px);line-height:1.3;display:flex;gap:.6em;align-items:center}
+.sit .e{font-size:1.6em}
+/* carta */
+.sec{margin:.3em 0 0;font:800 clamp(15px,1.2vw,19px)/1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.menu{list-style:none;margin:0;padding:0;display:grid}
+.menu li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.2em .7em;padding:.18em 0;border-bottom:2px dotted #d9cfbb;font-weight:800;font-size:clamp(16px,min(1.5vw,2.4vh),26px);line-height:1.15}
+.menu li:last-child{border-bottom:0}
+.menu .lleva{display:block;font-size:.66em;color:var(--mute);font-weight:600}
+.pic{width:2em;height:2em;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 9%,#fff);border:3px solid var(--ink);border-radius:.55em;font:1.2em/1 var(--emo)}
+.pr{font:800 1.1em/1 "Baloo 2",sans-serif;color:var(--b);white-space:nowrap}
+.no{display:inline-block;background:var(--b);color:#fff;border-radius:99px;padding:.25em .7em;font:800 .75em/1 Nunito,sans-serif}
+.menu li.off .w{text-decoration:line-through;text-decoration-thickness:3px;color:var(--mute)}
+.off .pic{opacity:.45;filter:grayscale(.8)}
+/* diálogo */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4px,.8vh,10px)}
+.steps li{display:grid;grid-template-columns:2.2em 1fr;gap:.2em .7em;align-items:center;padding:.3em .6em;border-radius:16px;border:3px solid transparent;cursor:pointer;opacity:.38;transition:opacity .2s,background .2s}
+.steps li.done{opacity:.75}
+.steps li.on{opacity:1;border-color:var(--a);background:color-mix(in srgb,var(--a) 8%,#fff)}
+.steps .n{grid-row:span 2;width:2.2em;height:2.2em;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font:800 clamp(16px,1.3vw,22px)/1 "Baloo 2",sans-serif}
+.steps li.done .n{background:var(--ok)}
+.steps li.cj .n{background:var(--b)}
+.steps li.cj.on{border-color:var(--b);background:color-mix(in srgb,var(--b) 7%,#fff)}
+.steps .en{font-weight:800;color:var(--mute);font-size:clamp(13px,1vw,16px)}
+.steps .es{font:800 clamp(19px,min(1.9vw,2.9vh),32px)/1.15 "Baloo 2",sans-serif}
+.steps.both{gap:clamp(2px,.4vh,6px)}
+.steps.both li{padding:.15em .5em}
+.steps.both li:not(.on) .en{display:none}
+.steps.both .es{font-size:clamp(16px,min(1.4vw,2.1vh),26px)}
+.steps.both .n{width:1.8em;height:1.8em;font-size:clamp(14px,1.1vw,18px)}
+.gap{display:inline-block;min-width:4.5em;border-bottom:4px solid var(--a);margin:0 .15em;translate:0 -.15em}
+.nav2{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+/* libre */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(110px,11vw,170px),1fr));gap:clamp(14px,2vw,28px);padding:clamp(10px,2vh,24px) 4px;flex:1;align-content:center}
+.tile{display:grid;gap:.5em;justify-items:center}
+.tile .pic{width:100%;height:auto;aspect-ratio:1;font-size:clamp(48px,min(6vw,10vh),104px);border-width:4px;border-radius:.3em;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.tile .pr{font-size:clamp(22px,2.2vw,36px)}
+.free .sit{font-size:clamp(17px,min(1.7vw,2.8vh),28px)}
+/* barra */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid var(--a);outline-offset:2px}
+button:active{translate:0 2px}
+button:disabled{opacity:.4;cursor:default}
+.lvb,.pb{background:var(--ink);color:#fff}.lvb:hover,.pb:hover{background:#3a342c}
+.lvb[aria-pressed=true],.pb[aria-pressed=true],.lvb[aria-pressed=true]:hover,.pb[aria-pressed=true]:hover{background:#ffc400;color:var(--ink)}
+button[aria-pressed=true]::before{content:"✓ "}
+.vA{background:var(--a);border-color:var(--a);color:#fff}.vA:hover{background:#1c47ad}
+.sep{width:2px;height:32px;background:var(--top);opacity:.25}
+.show{animation:in .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes in{from{scale:.97;opacity:.4}}
+@media(max-width:800px){main,main.three{grid-template-columns:1fr}.sep{display:none}}
+@media(prefers-reduced-motion:reduce){.show{animation:none}.steps li{transition:none}}
+.top{display:flex;align-items:center}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-4"><span class="arr">←</span>Volver a la unidad</a></nav>
+<header>
+  <h1>Camarero y cliente <span class="sub">(Parejas)</span></h1>
+  <p class="task" id="task"></p>
+</header>
+<main id="main" aria-live="polite"></main>
+<nav class="bar" aria-label="Controles del profesor">
+  <button class="lvb" data-r="c">Cliente</button>
+  <button class="lvb" data-r="j">Camarero</button>
+  <button class="lvb" data-r="a">Los dos</button>
+  <span class="sep"></span>
+  <button class="lvb" data-m="g">Guiado</button>
+  <button class="lvb" data-m="l">Libre</button>
+  <span class="sep"></span>
+  <button class="pb" data-p="0">Bar de tapas</button>
+  <button class="pb" data-p="1">Restaurante</button>
+  <button class="pb" data-p="2">Cafetería</button>
+  <span class="sep"></span>
+  <button id="fs">Pantalla completa</button>
+</nav>
+<script>
+{
+// Cada carta: nombre, icono, misión del cliente, plato que «no hay» hoy (índice), platos
+// plato: [dibujo, nombre, precio, sección, qué lleva]
+const cartas=[
+ {nombre:"Bar La Plaza",ico:"🍤",sit:"You are in a tapas bar with 15 €. Order a drink, two tapas and a dessert.",no:5,
+  it:[["🥤","un refresco","2 €","Para beber","naranja o limón"],["🍺","una caña","2,20 €","Para beber","cerveza pequeña"],["💧","una botella de agua","1,50 €","Para beber","con gas o sin gas"],
+      ["🍳","tortilla de patatas","4 €","Tapas","patatas, huevo y cebolla"],["🥔","patatas bravas","4,50 €","Tapas","patatas fritas y salsa picante"],["🦐","gambas al ajillo","7 €","Tapas","gambas, ajo y aceite"],["🧆","croquetas","5 €","Tapas","jamón, leche y harina"],["🦑","calamares","6,50 €","Tapas","calamares fritos y limón"],
+      ["🍮","flan","3,50 €","Postres","huevo, leche y azúcar"],["🍨","helado","3 €","Postres","chocolate, vainilla o fresa"]]},
+ {nombre:"Restaurante Casa Lola",ico:"🥘",sit:"You are vegetarian and you have 20 €. Order a first course, a main course, a drink and a dessert.",no:3,
+  it:[["🥗","ensalada mixta","6 €","Primeros","lechuga, tomate, atún y huevo"],["🍅","gazpacho","5 €","Primeros","tomate, pepino, pimiento y ajo"],["🍝","macarrones","6 €","Primeros","pasta, tomate y queso"],
+      ["🥘","paella","12 €","Segundos","arroz, marisco y pollo"],["🍗","pollo asado","10 €","Segundos","pollo y patatas"],["🐟","merluza a la plancha","11 €","Segundos","pescado y verduras"],["🍆","verduras a la plancha","8 €","Segundos","berenjena, calabacín y pimiento"],
+      ["🍷","una copa de vino","3 €","Para beber","tinto o blanco"],["💧","agua","2 €","Para beber","con gas o sin gas"],
+      ["🍰","tarta de queso","4 €","Postres","queso, huevo y azúcar"],["🍎","fruta del día","3 €","Postres","manzana, naranja o plátano"]]},
+ {nombre:"Cafetería Sol",ico:"☕",sit:"It is five o'clock. You are with a friend and you have 12 € for two people. Order for you and your friend.",no:6,
+  it:[["☕","un café con leche","1,60 €","Para beber","café y leche"],["🍫","un chocolate caliente","2,50 €","Para beber","chocolate y leche"],["🍊","un zumo de naranja","2,80 €","Para beber","naranjas naturales"],
+      ["🥐","un cruasán","1,80 €","Para comer","mantequilla"],["🥖","un bocadillo de jamón","4,50 €","Para comer","pan, tomate y jamón"],["🥪","un sándwich mixto","4 €","Para comer","pan de molde, jamón y queso"],["🥢","churros","3,50 €","Para comer","seis churros con azúcar"],["🍰","tarta de chocolate","3,80 €","Para comer","chocolate, huevo y harina"]]}
+];
+const G="<span class='gap'></span>";
+// diálogo completo: [papel, instrucción, frase]  (c = cliente, j = camarero)
+const dialogo=[
+ ["c","Greet the waiter.","Hola, buenas tardes."],
+ ["j","Greet the customer and ask about drinks.","Hola, buenas tardes. ¿Qué va a tomar para beber?"],
+ ["c","Order a drink.","Para mí, "+G+", por favor."],
+ ["j","Ask about food.","Muy bien. ¿Y para comer?"],
+ ["c","Ask what a dish has.","¿Qué lleva "+G+"?"],
+ ["j","Say what it has.","Lleva "+G+" y "+G+"."],
+ ["c","Order your food.","Pues quiero "+G+" y "+G+", por favor."],
+ ["j","Something is not available today.","Lo siento, hoy no hay "+G+". ¿Quiere otra cosa?"],
+ ["c","Choose something else.","Vale, entonces "+G+"."],
+ ["j","Ask if they want more.","¿Algo más? ¿Quiere postre?"],
+ ["c","Answer and ask for the bill.","No, gracias. ¿Me trae la cuenta, por favor?"],
+ ["j","Say the price.","Aquí tiene. Son "+G+" euros."],
+ ["c","Pay and say goodbye.","Aquí tiene. ¡Muchas gracias, adiós!"],
+ ["j","Say thank you and goodbye.","Gracias a usted. ¡Hasta luego!"]
+];
+const TASK={
+ c:{g:"You are the customer. Read the menu, complete your mission and follow the dialogue step by step.",
+    l:"You are the customer. Look at the menu and complete your mission. Be ready for surprises!"},
+ j:{g:"You are the waiter. Take the order, explain the dishes and say the price. Follow the dialogue step by step.",
+    l:"You are the waiter. Take the order and say the price. One dish is not available today!"},
+ a:{g:"Student A is the customer and Student B is the waiter. Follow the dialogue step by step. Then change roles.",
+    l:"Student A is the customer and Student B is the waiter. Order, serve and pay. Then change roles."}};
+let rol="c",modo="g",ci=0,paso=0;
+const $=s=>document.querySelector(s),main=$("#main");
+const pic=p=>`<span class="pic e">${p}</span>`;
+const sit=c=>`<div class="sit"><span class="e">🎯</span><span>${c.sit}</span></div>`;
+const head=(ic,h,p,tag)=>`<div class="head"><span class="av e">${ic}</span><div>${tag?`<span class="tag">${tag}</span>`:""}<h2>${h}</h2><p>${p}</p></div></div>`;
+const NO=`<span class="no">No hay</span>`;
+const lineas=()=>rol==="a"?dialogo:dialogo.filter(d=>d[0]===rol);
+// la carta: el cliente no sabe qué plato falta; el camarero sí, y además ve qué lleva cada plato
+function cardCarta(c,camarero,tag){
+ const secs=[...new Set(c.it.map(i=>i[3]))];
+ if(modo==="g"){
+  const body=secs.map(s=>`<p class="sec">${s}</p><ul class="menu">${c.it.map((i,k)=>i[3]!==s?"":`<li class="${camarero&&k===c.no?"off":""}">${pic(i[0])}<span class="w">${i[1]}${camarero?`<span class="lleva">Lleva: ${i[4]}</span>`:""}</span><span class="pr">${camarero&&k===c.no?NO:i[2]}</span></li>`).join("")}</ul>`).join("");
+  return `<section class="card show" style="--c:var(--ok)">${head(c.ico,c.nombre,camarero?"The menu (waiter's copy)":"La carta · The menu",tag)}<div class="body">${camarero?"":sit(c)}${body}</div></section>`;
+ }
+ return `<section class="card show" style="--c:var(--ok)">${head(c.ico,c.nombre,camarero?"The menu (waiter's copy)":"No words, only pictures",tag)}
+  <div class="body">${camarero?"":sit(c)}<div class="grid">${c.it.map((i,k)=>`<div class="tile${camarero&&k===c.no?" off":""}">${pic(i[0])}<span class="pr">${camarero&&k===c.no?NO:i[2]}</span></div>`).join("")}</div></div></section>`;
+}
+function cardDialogo(){
+ const L=lineas(),both=rol==="a";
+ const ic=both?"💬":rol==="c"?"🙋":"🧑‍🍳",h=both?"El diálogo":rol==="c"?"Tú eres el cliente":"Tú eres el camarero";
+ return `<section class="card show" style="--c:${rol==="j"?"var(--b)":"var(--a)"}">${head(ic,h,both?"A = customer · B = waiter":"Your part of the dialogue")}
+   <div class="body"><ol class="steps${both?" both":""}">${L.map((s,k)=>`<li data-k="${k}" class="${s[0]==="j"?"cj ":""}${k===paso?"on":k<paso?"done":""}"><span class="n">${k<paso?"✓":both?(s[0]==="c"?"A":"B"):k+1}</span><span class="en">${s[1]}</span><span class="es">${s[2]}</span></li>`).join("")}</ol>
+   <div class="nav2"><button id="prev" ${paso===0?"disabled":""}>← Paso anterior</button><button class="vA" id="next" ${paso===L.length-1?"disabled":""}>Siguiente paso →</button><button id="rst">Empezar otra vez</button></div></div></section>`;
+}
+function render(){
+ const c=cartas[ci];
+ $("#task").textContent=TASK[rol][modo];
+ document.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===rol));
+ document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===modo));
+ document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===ci));
+ if(modo==="g"){
+  main.className=rol==="a"?"three":"";
+  main.innerHTML=rol==="c"?cardCarta(c,false)+cardDialogo():rol==="j"?cardCarta(c,true)+cardDialogo():cardCarta(c,false,"Estudiante A")+cardDialogo();
+ }else{
+  main.className=rol==="a"?"":"free";
+  main.innerHTML=rol==="c"?cardCarta(c,false):rol==="j"?cardCarta(c,true):cardCarta(c,false,"Estudiante A")+cardCarta(c,true,"Estudiante B");
+ }
+}
+const go=k=>{const n=lineas().length;if(k>=0&&k<n){paso=k;render()}};
+main.addEventListener("click",e=>{
+ const s=e.target.closest(".steps li");
+ if(s){go(+s.dataset.k);return}
+ if(e.target.id==="next")go(paso+1);
+ if(e.target.id==="prev")go(paso-1);
+ if(e.target.id==="rst")go(0);
+});
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{rol=b.dataset.r;paso=0;render()});
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{modo=b.dataset.m;render()});
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ci=+b.dataset.p;paso=0;render()});
+document.addEventListener("keydown",e=>{if(modo!=="g")return;if(e.key==="ArrowRight")go(paso+1);if(e.key==="ArrowLeft")go(paso-1)});
+document.getElementById("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+render();
+}
+</script>
+</body>
+</html>

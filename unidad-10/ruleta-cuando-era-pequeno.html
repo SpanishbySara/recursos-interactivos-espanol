@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruleta: Cuando era pequeño/a</title>
+<meta name="claude:search" content="Ruleta para calentar la clase de español, Unidad 10 Cuando era pequeño: la rueda elige un tema de la infancia (juguetes, la tele, la comida, las vacaciones…) y un marcador temporal (siempre, a menudo, todos los veranos, nunca). El estudiante dice una frase en pretérito imperfecto y luego pregunta ¿Y tú? a la profesora. Tres niveles de ayuda, temas que se pueden quitar, grande para compartir pantalla en clase online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm-up game for a one-to-one online class
+   IDEA a fairground prize wheel of childhood topics, plus a ticket that says how often
+   PICTURE the big wheel on the left, the result card on the right
+   COLOUR sunny yellow ground, cream card, ink; the site's five unit colours on the wheel
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT one screen: wheel + card side by side, slim control bar below; stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--top:light-dark(#1d1a16,#fffdf6);
+ --c1:#13917f;--c2:#e4352b;--c3:#2459d6;--c4:#8a3fd1;--c5:#f07a1a;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(12px,2.2vw,32px) max(3vw,16px);gap:clamp(10px,1.6vw,20px);min-height:100vh}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+h1{font:800 clamp(28px,3.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0;color:var(--top)}
+h1 .e{font-family:var(--emo);font-weight:400}
+.task{margin:0;font-weight:800;color:var(--top);opacity:.85;font-size:clamp(16px,1.5vw,20px)}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2.4vw,36px);align-items:center}
+.wheelbox{position:relative;width:min(100%,62vh);aspect-ratio:1;justify-self:center;cursor:pointer}
+.wheelbox{filter:drop-shadow(0 8px 0 rgba(0,0,0,.18))}
+.wheelbox svg{width:100%;height:100%;display:block}
+#spin{transform-origin:50% 50%;transition:transform 4.6s cubic-bezier(.2,.7,.15,1);will-change:transform}
+.pin{position:absolute;left:50%;top:-4px;translate:-50% 0;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:40px solid var(--ink);filter:drop-shadow(0 3px 0 rgba(0,0,0,.25));z-index:2}
+.hub{position:absolute;inset:39%;border-radius:50%;background:var(--card);border:5px solid var(--ink);display:grid;place-items:center;font:800 clamp(16px,2vw,26px)/1 "Baloo 2",sans-serif;text-align:center}
+.card{background:var(--card);border:clamp(4px,.4vw,6px) solid var(--ink);border-radius:clamp(24px,3vw,44px);box-shadow:0 clamp(6px,.8vw,12px) 0 rgba(0,0,0,.18);padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;gap:clamp(10px,2vh,22px);min-height:min(62vh,560px);justify-content:center;text-align:center}
+.lead{font:800 clamp(22px,2.6vw,38px)/1.1 "Baloo 2",sans-serif;color:var(--mute);margin:0}
+.topic{display:flex;align-items:center;justify-content:center;gap:.3em;font:800 clamp(40px,5.4vw,84px)/1 "Baloo 2",sans-serif;margin:0}
+.topic .e{font:clamp(48px,6vw,96px)/1 var(--emo)}
+.when{align-self:center;color:#fff;background:var(--c3);border-radius:99px;padding:.3em 1em;font:800 clamp(24px,3vw,46px)/1.1 "Baloo 2",sans-serif}
+.spinning .when{background:var(--mute)}
+.q{font:800 clamp(20px,2.2vw,30px)/1.2 Nunito,sans-serif;margin:0}
+.help{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.help span{background:var(--c1);color:#fff;border-radius:12px;padding:.25em .7em;font-weight:800;font-size:clamp(17px,1.7vw,24px)}
+.ex{margin:0;background:#fff1b8;border:3px dashed var(--ink);border-radius:18px;padding:.6em .9em;font:800 clamp(18px,1.9vw,26px)/1.3 Nunito,sans-serif}
+.ex small{display:block;color:var(--mute);font-size:.7em}
+.back2{margin:0;font-weight:800;color:var(--c2);font-size:clamp(18px,1.8vw,26px)}
+.msg{font:800 clamp(28px,3.4vw,52px)/1.1 "Baloo 2",sans-serif;color:var(--mute);margin:0;text-wrap:balance}
+.land{animation:land .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{scale:.94}100%{scale:1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid #2459d6;outline-offset:2px}
+button:active{translate:0 2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:#1f9d55;border-color:#1f9d55;color:#fff;min-width:130px;font-size:18px}
+.go:hover{background:#17804a}
+#del{background:#e4352b;border-color:#e4352b;color:#fff}
+#reset{background:#7fd3f5;border-color:#7fd3f5}
+.lv,.lv:hover{background:#ffc400;border-color:#e0a800}
+.lv[aria-pressed=true],.lv[aria-pressed=true]:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lv[aria-pressed=true]::before{content:'✓ '}
+@media(max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}.wheelbox{width:min(100%,420px)}.card{min-height:0}}
+@media(prefers-reduced-motion:reduce){#spin{transition-duration:1.2s}.land{animation:none}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-10"><span class="arr">←</span>Volver a la unidad</a>
+ <div><h1>Cuando era pequeño/a… <span class="e">🎡</span></h1>
+ <p class="task">Spin the wheel. Make a sentence about your childhood. Then ask your teacher: <b>¿Y tú?</b></p></div></nav>
+<main class="stage">
+ <div class="wheelbox" id="wheel" role="button" tabindex="0" aria-label="Girar la ruleta">
+  <div class="pin"></div>
+  <svg id="spin" viewBox="-110 -110 220 220" aria-hidden="true"><g id="rot"></g></svg>
+  <div class="hub">¡Gira!</div>
+ </div>
+ <section class="card" id="card" aria-live="polite"></section>
+</main>
+<div class="bar">
+ <button class="go" id="go">Girar 🎡</button>
+ <button id="del" disabled>Quitar este tema</button>
+ <button id="reset" disabled>Recuperar todos</button>
+ <button class="lv" data-l="1" aria-pressed="true">Nivel 1</button>
+ <button class="lv" data-l="2" aria-pressed="false">Nivel 2</button>
+ <button class="lv" data-l="3" aria-pressed="false">Nivel 3</button>
+ <button id="full">Pantalla completa</button>
+</div>
+<script>
+{
+// [emoji, tema, pregunta, verbos útiles en imperfecto, frase de ejemplo]
+const TEMAS=[
+ ["🧸","Los juguetes","¿A qué jugabas? ¿Cuál era tu juguete favorito?",["jugaba","tenía","era"],"Cuando era pequeña, siempre jugaba con muñecas. Mi juguete favorito era un oso."],
+ ["📺","La tele","¿Qué veías en la tele?",["veía","me gustaba","era"],"Todas las tardes veía dibujos animados. Me gustaban mucho."],
+ ["🍝","La comida","¿Qué comías? ¿Qué no te gustaba?",["comía","me encantaba","odiaba"],"Los domingos comía paella en casa de mis abuelos. Odiaba las verduras."],
+ ["🏖️","Las vacaciones","¿Adónde ibas de vacaciones?",["iba","pasaba","nadaba"],"Todos los veranos iba a la playa con mi familia."],
+ ["🏫","El colegio","¿Cómo era tu colegio? ¿Te gustaba?",["iba","estudiaba","era"],"Iba al colegio andando. Mi profesora era muy simpática."],
+ ["👫","Los amigos","¿Quién era tu mejor amigo o amiga?",["era","jugábamos","hacíamos"],"Mi mejor amiga se llamaba Lucía. Jugábamos en el parque."],
+ ["👨‍👩‍👧","La familia","¿Con quién vivías? ¿Qué hacíais juntos?",["vivía","visitaba","cenábamos"],"Vivía con mis padres y mi hermano. Cenábamos juntos todos los días."],
+ ["🏠","Mi casa","¿Cómo era tu casa?",["vivía","tenía","había"],"Vivía en un piso pequeño. Había un balcón con muchas plantas."],
+ ["😱","Los miedos","¿De qué tenías miedo?",["tenía miedo de","no podía","dormía"],"Tenía miedo de la oscuridad. No podía dormir sin luz."],
+ ["⚽","El deporte","¿Hacías deporte? ¿Cuál?",["hacía","jugaba al","entrenaba"],"Los fines de semana jugaba al fútbol con mis primos."],
+ ["🎵","La música","¿Qué música escuchabas?",["escuchaba","cantaba","bailaba"],"Escuchaba la radio con mi madre y cantaba mucho."],
+ ["🎂","Los cumpleaños","¿Cómo celebrabas tu cumpleaños?",["celebraba","venían","comíamos"],"Siempre celebraba mi cumpleaños en casa. Comíamos tarta de chocolate."]
+];
+const CUANDO=["siempre","todos los días","todos los veranos","a menudo","a veces","los fines de semana","casi nunca","nunca","los domingos","por las tardes"];
+const COL=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
+let left=TEMAS.map((_,i)=>i),cur=-1,lvl=1,deg=0,busy=false,tick=null;
+const rot=document.getElementById("rot"),sp=document.getElementById("spin"),card=document.getElementById("card"),del=document.getElementById("del"),reset=document.getElementById("reset");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function drawWheel(){
+ const n=left.length,a=360/n,R=104;
+ sp.style.transition="none";sp.style.transform="rotate(0deg)";deg=0;
+ void sp.getBoundingClientRect();sp.style.transition="";
+ if(!n){rot.innerHTML=`<circle r="${R}" fill="#fffdf6" stroke="#1d1a16" stroke-width="5"/>`;return}
+ rot.innerHTML=left.map((t,k)=>{
+  const s=(k*a-90)*Math.PI/180,e=((k+1)*a-90)*Math.PI/180,m=(k*a+a/2);
+  const p=n==1?`<circle r="${R}"`:`<path d="M0 0L${R*Math.cos(s)} ${R*Math.sin(s)}A${R} ${R} 0 ${a>180?1:0} 1 ${R*Math.cos(e)} ${R*Math.sin(e)}Z"`;
+  return `${p} fill="${COL[t%5]}" stroke="#1d1a16" stroke-width="2.5"/><g transform="rotate(${m})"><text x="0" y="-74" text-anchor="middle" dominant-baseline="middle" font-size="${n>8?17:21}" font-family="Noto Color Emoji,Apple Color Emoji,Segoe UI Emoji,sans-serif">${TEMAS[t][0]}</text></g>`;
+ }).join("")+`<circle r="${R}" fill="none" stroke="#1d1a16" stroke-width="5"/>`;
+}
+function show(){
+ if(cur<0){card.innerHTML=`<p class="msg">${left.length?"Pulsa «Girar» o haz clic en la ruleta 🎡":"¡No quedan temas! Pulsa «Recuperar todos»."}</p>`;return}
+ const [e,tema,q,verbs,ex]=TEMAS[cur];
+ card.innerHTML=`<p class="lead">Cuando era pequeño/a…</p>
+ <p class="topic"><span class="e">${e}</span>${esc(tema)}</p>
+ <span class="when" id="when">${esc(card.dataset.when||CUANDO[0])}</span>
+ ${lvl<3?`<p class="q">${esc(q)}</p>`:""}
+ ${lvl<3?`<div class="help">${verbs.map(v=>`<span>${esc(v)}</span>`).join("")}</div>`:""}
+ ${lvl==1?`<p class="ex"><small>Example</small>${esc(ex)}</p>`:""}
+ <p class="back2">Now ask your teacher: ¿Y tú? 🙋</p>`;
+}
+function spin(){
+ if(busy||!left.length)return;
+ busy=true;document.body.classList.add("spinning");
+ const n=left.length,a=360/n,k=Math.floor(Math.random()*n),w=CUANDO[Math.floor(Math.random()*CUANDO.length)];
+ const slow=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const target=((360-(k*a+a/2)+(Math.random()-.5)*a*.6)%360+360)%360;
+ deg+=360*(slow?1:6)+((target-deg%360)+360)%360;
+ sp.style.transform=`rotate(${deg}deg)`;
+ cur=-1;card.innerHTML=`<p class="lead">Cuando era pequeño/a…</p><p class="topic"><span class="e">🎡</span>…</p><span class="when" id="when">${esc(CUANDO[0])}</span>`;
+ const el=document.getElementById("when");let i=0;
+ tick=setInterval(()=>{el.textContent=CUANDO[i++%CUANDO.length]},110);
+ const ms=slow?1250:4700;
+ setTimeout(()=>{clearInterval(tick);busy=false;document.body.classList.remove("spinning");
+  cur=left[k];card.dataset.when=w;show();card.classList.add("land");setTimeout(()=>card.classList.remove("land"),360);
+  del.disabled=false;},ms);
+}
+document.getElementById("go").onclick=spin;
+const wh=document.getElementById("wheel");wh.onclick=spin;
+wh.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();spin()}};
+del.onclick=()=>{if(cur<0||busy)return;left=left.filter(x=>x!==cur);cur=-1;del.disabled=true;reset.disabled=false;drawWheel();show()};
+reset.onclick=()=>{if(busy)return;left=TEMAS.map((_,i)=>i);cur=-1;reset.disabled=true;del.disabled=true;drawWheel();show()};
+document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;document.querySelectorAll(".lv").forEach(x=>x.setAttribute("aria-pressed",x===b));if(!busy)show()});
+document.getElementById("full").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+drawWheel();show();
+}
+</script>
+</body>
+</html>

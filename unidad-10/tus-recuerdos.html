@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tus recuerdos</title>
+<meta name="claude:search" content="Actividad de español, Unidad 10 Cuando era pequeño: ocho preguntas sobre la infancia con un hueco para completar el verbo en pretérito imperfecto (gustaba, eras, hacías, era, eran). El estudiante escribe el verbo, comprueba y después responde la pregunta en voz alta. Con solución y ejemplo de respuesta. Grande para compartir pantalla en clase online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, one-to-one online class
+   IDEA a page from a childhood memory notebook with blanks to fill in
+   PICTURE one big question card with the gap inside the sentence
+   COLOUR sunny yellow ground, cream card, ink; teal for correct, red for try again, purple for the speaking step
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT one screen: progress dots, the card, a slim control bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--top:light-dark(#1d1a16,#fffdf6);
+ --ok:#13917f;--no:#e4352b;--talk:#8a3fd1;--blue:#2459d6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(12px,2.2vw,32px) max(3vw,16px);gap:clamp(10px,1.6vw,20px);min-height:100vh}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+h1{font:800 clamp(28px,3.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0;color:var(--top)}
+h1 .e{font-family:var(--emo);font-weight:400}
+.task{margin:0;font-weight:800;color:var(--top);opacity:.85;font-size:clamp(16px,1.5vw,20px)}
+.dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.dots button{width:44px;min-height:44px;padding:0;border-radius:50%;font-size:17px}
+.dots button[aria-current=true]{background:var(--ink);color:#fff}
+.dots button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.dots button.done[aria-current=true]{outline:4px solid var(--ink);outline-offset:2px}
+.card{flex:1;background:var(--card);border:clamp(4px,.4vw,6px) solid var(--ink);border-radius:clamp(24px,3vw,44px);box-shadow:0 clamp(6px,.8vw,12px) 0 rgba(0,0,0,.18);padding:clamp(22px,3.4vw,52px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.6vh,28px);text-align:center;min-height:min(56vh,500px)}
+.pic{font:clamp(60px,min(9vw,14vh),150px)/1 var(--emo)}
+.q{font:800 clamp(30px,min(4.4vw,7.5vh),72px)/1.35 "Baloo 2",sans-serif;margin:0;max-width:24ch;text-wrap:balance}
+.gap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline;margin:0 .1em}
+.gap input{font:inherit;color:var(--blue);width:6.2em;text-align:center;border:0;border-bottom:5px solid var(--ink);background:#fff1b8;border-radius:10px 10px 0 0;padding:0 .15em;line-height:1.15}
+.gap input:focus{outline:4px solid var(--blue);outline-offset:2px}
+.gap input.ok{color:var(--ok);border-color:var(--ok);background:#d9f2ec}
+.gap input.no{color:var(--no);border-color:var(--no);background:#fde1df}
+.gap small{font:800 clamp(15px,1.5vw,22px)/1.1 Nunito,sans-serif;color:var(--mute);margin-top:.2em}
+.fb{margin:0;font:800 clamp(20px,2.2vw,30px)/1.2 Nunito,sans-serif;min-height:1.2em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.talk{background:var(--talk);color:#fff;border-radius:22px;padding:.6em 1.1em;font:800 clamp(20px,2.2vw,32px)/1.25 Nunito,sans-serif;margin:0;max-width:36ch}
+.talk small{display:block;font-size:.65em;opacity:.9}
+.ex{margin:0;background:#fff1b8;border:3px dashed var(--ink);border-radius:18px;padding:.5em 1em;font:800 clamp(18px,1.9vw,26px)/1.3 Nunito,sans-serif;max-width:40ch}
+.ex small{display:block;color:var(--mute);font-size:.7em}
+.end{font:800 clamp(34px,4.4vw,64px)/1.1 "Baloo 2",sans-serif;margin:0}
+.land{animation:land .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{scale:.95}100%{scale:1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid #2459d6;outline-offset:2px}
+button:active{translate:0 2px}
+button:disabled{opacity:.5;cursor:default}
+#check{background:var(--ok);border-color:var(--ok);color:#fff;min-width:130px;font-size:18px}
+#next{background:var(--blue);border-color:var(--blue);color:#fff}
+#sol{background:#9b6fd6;border-color:#9b6fd6;color:#fff}
+#ex{background:#ffc400;border-color:#e0a800}
+@media(prefers-reduced-motion:reduce){.land{animation:none}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-10"><span class="arr">←</span>Volver a la unidad</a>
+ <div><h1>Tus recuerdos <span class="e">📔</span></h1>
+ <p class="task">Complete the question with the verb in the past (imperfecto). Then answer the question.</p></div></nav>
+<div class="dots" id="dots" aria-label="Preguntas"></div>
+<main class="card" id="card" aria-live="polite"></main>
+<div class="bar">
+ <button id="prev">← Anterior</button>
+ <button id="check">Comprobar ✓</button>
+ <button id="sol">Ver solución</button>
+ <button id="ex">Ejemplo de respuesta</button>
+ <button id="next">Siguiente →</button>
+ <button id="full">Pantalla completa</button>
+</div>
+<script>
+{
+// Cada pregunta: emoji, partes (texto o [solución, infinitivo]), ejemplo de respuesta
+const P=[
+ ["🧸",["¿Qué te ",["gustaba","gustar"]," hacer cuando ",["eras","ser"]," pequeño/a?"],"Me gustaba jugar con mis primos y dibujar."],
+ ["🎒",["¿Qué ",["hacías","hacer"]," después del colegio?"],"Merendaba en casa y después hacía los deberes."],
+ ["👫",["¿Qué planes ",["hacías","hacer"]," con tus amigos los fines de semana?"],"Íbamos al parque y montábamos en bici."],
+ ["🏖️",["¿Qué ",["hacías","hacer"]," en verano?"],"Iba al pueblo de mis abuelos y nadaba en el río."],
+ ["🤝",["¿Quién ",["era","ser"]," tu mejor amigo/a?"],"Mi mejor amiga era Marta. Vivía en mi calle."],
+ ["👩‍🏫",["¿Cómo ",["eran","ser"]," tus profesores?"],"Eran simpáticos, pero un poco estrictos."],
+ ["🎨",["¿Qué te ",["gustaba","gustar"]," hacer en tu tiempo libre?"],"Me gustaba leer cómics y ver dibujos."],
+ ["👨‍👩‍👧",["¿Qué planes ",["hacías","hacer"]," con tu familia?"],"Los domingos comíamos con mis abuelos."]
+];
+let cur=0,showEx=false;
+const done=P.map(()=>false),typed=P.map(q=>q[1].filter(Array.isArray).map(()=>""));
+const card=document.getElementById("card"),dots=document.getElementById("dots");
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+const plain=s=>norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function drawDots(){dots.innerHTML=P.map((_,i)=>`<button data-i="${i}" class="${done[i]?"done":""}" aria-current="${i===cur}" aria-label="Pregunta ${i+1}">${i+1}</button>`).join("");
+ dots.querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function render(){
+ const [e,parts,ex]=P[cur];let k=0;
+ const q=parts.map(p=>Array.isArray(p)?`<span class="gap"><input data-k="${k}" value="${esc(typed[cur][k++])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Verbo ${esc(p[1])}"><small>(${esc(p[1])})</small></span>`:esc(p)).join("");
+ card.innerHTML=`<div class="pic" aria-hidden="true">${e}</div><p class="q">${cur+1}. ${q}</p><p class="fb" id="fb"></p>
+  <p class="talk" id="talk" ${done[cur]?"":"hidden"}><small>Now answer the question 🗣️</small>Cuando era pequeño/a…</p>
+  ${showEx?`<p class="ex"><small>Example</small>${esc(ex)}</p>`:""}`;
+ const ins=[...card.querySelectorAll("input")];
+ ins.forEach((inp,i)=>{inp.oninput=()=>{typed[cur][i]=inp.value;inp.className=""};inp.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();check()}}});
+ if(done[cur])ins.forEach(i=>i.className="ok");else if(ins[0])ins[0].focus({preventScroll:true});
+ document.getElementById("prev").disabled=cur===0;
+ document.getElementById("next").textContent=cur===P.length-1?"Terminar 🎉":"Siguiente →";
+ document.getElementById("ex").setAttribute("aria-pressed",showEx);
+ drawDots();card.classList.add("land");setTimeout(()=>card.classList.remove("land"),360);
+}
+function check(){
+ const sols=P[cur][1].filter(Array.isArray),ins=[...card.querySelectorAll("input")],fb=document.getElementById("fb");
+ if(!ins.length)return;
+ let all=true,accent=false,empty=false;
+ ins.forEach((inp,i)=>{const v=inp.value,s=sols[i][0];
+  if(!norm(v)){empty=true;all=false;inp.className="";return}
+  if(norm(v)===s)inp.className="ok";
+  else{all=false;inp.className="no";if(plain(v)===plain(s))accent=true}});
+ if(all){done[cur]=true;fb.className="fb ok";fb.textContent="¡Muy bien! ✓";document.getElementById("talk").hidden=false;drawDots()}
+ else{fb.className="fb no";fb.textContent=empty?"Write the verb in the gap.":accent?"¡Casi! Check the accent (tilde).":"Try again! Use the imperfecto: -aba / -ía.";}
+}
+function go(i){cur=Math.max(0,Math.min(P.length-1,i));showEx=false;render()}
+document.getElementById("check").onclick=check;
+document.getElementById("sol").onclick=()=>{const sols=P[cur][1].filter(Array.isArray);typed[cur]=sols.map(s=>s[0]);done[cur]=true;render();const fb=document.getElementById("fb");fb.className="fb ok";fb.textContent="Solución ✓"};
+document.getElementById("ex").onclick=()=>{showEx=!showEx;render()};
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>{
+ if(cur<P.length-1)return go(cur+1);
+ const n=done.filter(Boolean).length;
+ card.innerHTML=`<div class="pic" aria-hidden="true">🎉📔</div><p class="end">¡Terminado! ${n} / ${P.length}</p>`;
+};
+document.getElementById("full").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+render();
+}
+</script>
+</body>
+</html>

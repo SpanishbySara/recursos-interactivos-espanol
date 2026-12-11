@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Antes o ahora?</title>
+<meta name="claude:search" content="Warm-up para la clase de español, Unidad 10 Cuando era pequeño: aparece una tarjeta con una costumbre (escribir cartas, ver series en el móvil, alquilar películas…) y el estudiante decide si es de antes o de ahora. Después se ven las dos frases, antes en pretérito imperfecto y ahora en presente, y una pregunta personal para hablar. Dos niveles: frase completa o solo el verbo en infinitivo. Grande para compartir pantalla en clase online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quick warm-up for a one-to-one online class
+   IDEA an old sepia photo next to a bright phone screen: then and now
+   PICTURE one big card; after the guess it splits into an Antes half and an Ahora half
+   COLOUR sunny yellow ground, cream card, ink; sepia brown for Antes, blue for Ahora
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT one screen: the card fills the space, two big guess buttons, slim control bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1e1828);--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--top:light-dark(#1d1a16,#fffdf6);
+ --old:#9a5b2e;--oldbg:#f3e2c7;--new:#2459d6;--newbg:#dfe8ff;--ok:#1f9d55;--no:#e4352b;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(12px,2.2vw,32px) max(3vw,16px);gap:clamp(10px,1.6vw,20px);min-height:100vh}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #2459d6;outline-offset:3px}
+h1{font:800 clamp(28px,3.6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0;color:var(--top)}
+h1 .e{font-family:var(--emo);font-weight:400}
+.task{margin:0;font-weight:800;color:var(--top);opacity:.85;font-size:clamp(16px,1.5vw,20px)}
+.card{flex:1;background:var(--card);border:clamp(4px,.4vw,6px) solid var(--ink);border-radius:clamp(24px,3vw,44px);box-shadow:0 clamp(6px,.8vw,12px) 0 rgba(0,0,0,.18);padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,26px);text-align:center;position:relative;overflow:hidden;min-height:min(58vh,520px)}
+.count{position:absolute;top:clamp(12px,2vh,24px);right:clamp(14px,2vw,30px);font-weight:800;color:var(--mute)}
+.pic{font:clamp(70px,min(11vw,17vh),180px)/1 var(--emo)}
+.big{font:800 clamp(34px,min(5.6vw,9vh),96px)/1.08 "Baloo 2",sans-serif;margin:0;max-width:18ch;text-wrap:balance}
+.big small{display:block;font:800 .42em/1.2 Nunito,sans-serif;color:var(--mute);margin-top:.4em}
+.guess{display:flex;gap:clamp(10px,2vw,24px);flex-wrap:wrap;justify-content:center}
+.guess button{min-height:72px;font:800 clamp(24px,2.6vw,36px)/1 "Baloo 2",sans-serif;padding:0 1.1em;border-radius:20px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.g-old,.g-old:hover{background:var(--old);border-color:var(--ink)}
+.g-new,.g-new:hover{background:var(--new);border-color:var(--ink)}
+.res{font:800 clamp(24px,2.8vw,40px)/1 "Baloo 2",sans-serif;margin:0;padding:.25em .9em;border-radius:99px;color:#fff}
+.res.ok{background:var(--ok)}.res.no{background:var(--no)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,2vw,24px);width:100%}
+.side{border:4px solid var(--ink);border-radius:26px;padding:clamp(14px,2vw,26px);display:flex;flex-direction:column;align-items:center;gap:8px}
+.side.old{background:var(--oldbg)}.side.new{background:var(--newbg)}
+.side .tag{color:#fff;font:800 clamp(16px,1.6vw,22px)/1 Nunito,sans-serif;padding:.4em 1em;border-radius:99px}
+.side.old .tag{background:var(--old)}.side.new .tag{background:var(--new)}
+.side .pic{font-size:clamp(54px,min(7vw,11vh),120px)}
+.side p{margin:0;font:800 clamp(22px,2.4vw,36px)/1.2 "Baloo 2",sans-serif;text-wrap:balance}
+.side.old.pick{outline:6px solid var(--old);outline-offset:4px}.side.new.pick{outline:6px solid var(--new);outline-offset:4px}
+.talk{margin:0;font:800 clamp(20px,2.2vw,32px)/1.25 Nunito,sans-serif;background:#fff1b8;border:3px dashed var(--ink);border-radius:18px;padding:.5em 1em}
+.talk small{display:block;font-size:.62em;color:var(--mute)}
+.msg{font:800 clamp(28px,3.4vw,52px)/1.1 "Baloo 2",sans-serif;color:var(--mute);margin:0;text-wrap:balance}
+.land{animation:land .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{scale:.95}100%{scale:1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid #2459d6;outline-offset:2px}
+button:active{translate:0 2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--ok);border-color:var(--ok);color:#fff;min-width:150px;font-size:18px}
+.go:hover{background:#17804a}
+#see{background:#9b6fd6;border-color:#9b6fd6;color:#fff}
+.lv,.lv:hover{background:#ffc400;border-color:#e0a800}
+.lv[aria-pressed=true],.lv[aria-pressed=true]:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lv[aria-pressed=true]::before{content:'✓ '}
+@media(max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.land{animation:none}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../index.html#unidad-10"><span class="arr">←</span>Volver a la unidad</a>
+ <div><h1>¿Antes o ahora? <span class="e">⏳📱</span></h1>
+ <p class="task" id="task">Look at the card. Is it from the past (antes) or from today (ahora)? Then compare.</p></div></nav>
+<main class="card" id="card" aria-live="polite"></main>
+<div class="bar">
+ <button class="go" id="go">Siguiente tarjeta ➜</button>
+ <button id="see" disabled>Ver antes y ahora</button>
+ <button class="lv" data-l="1" aria-pressed="true">Nivel 1</button>
+ <button class="lv" data-l="2" aria-pressed="false">Nivel 2</button>
+ <button id="full">Pantalla completa</button>
+</div>
+<script>
+{
+// [emoji antes, infinitivo antes, frase antes (imperfecto), emoji ahora, infinitivo ahora, frase ahora (presente), pregunta personal]
+const PARES=[
+ ["✉️","escribir cartas","Antes la gente escribía cartas.","💬","enviar mensajes","Ahora enviamos mensajes por el móvil.","¿Escribías cartas? ¿A quién?"],
+ ["📼","escuchar casetes","Antes escuchábamos música en casetes.","🎧","escuchar música en el móvil","Ahora escuchamos música en el móvil.","¿Qué música escuchabas de pequeño/a?"],
+ ["☎️","llamar desde una cabina","Antes la gente llamaba desde una cabina.","📱","llamar con el móvil","Ahora llamamos con el móvil.","¿Tenías teléfono en casa? ¿A quién llamabas?"],
+ ["📺","ver la tele en familia","Antes las familias veían la tele juntas.","📲","ver series en el móvil","Ahora cada persona ve series en su móvil.","¿Qué programas veías en la tele?"],
+ ["🗺️","usar mapas de papel","Antes usábamos mapas de papel.","📍","usar el GPS","Ahora usamos el GPS del móvil.","¿Cómo viajabas con tu familia?"],
+ ["📷","hacer fotos con carrete","Antes hacíamos fotos con carrete.","🤳","hacer selfies","Ahora hacemos selfies todos los días.","¿Había muchas fotos de ti de pequeño/a?"],
+ ["📼🏪","alquilar películas en el videoclub","Antes alquilábamos películas en el videoclub.","🍿","ver películas en plataformas","Ahora vemos películas en plataformas.","¿Qué películas te gustaban?"],
+ ["📚","buscar en la enciclopedia","Antes buscábamos información en la enciclopedia.","🔎","buscar en internet","Ahora buscamos todo en internet.","¿Cómo hacías los deberes?"],
+ ["🛝","jugar en la calle","Antes los niños jugaban en la calle.","🎮","jugar a videojuegos","Ahora los niños juegan a videojuegos en casa.","¿Dónde jugabas? ¿Con quién?"],
+ ["💵","pagar en efectivo","Antes casi todo el mundo pagaba en efectivo.","💳","pagar con el móvil","Ahora pagamos con la tarjeta o el móvil.","¿Tenías paga? ¿En qué la gastabas?"],
+ ["📻","escuchar la radio","Antes la gente escuchaba mucho la radio.","🎙️","escuchar pódcasts","Ahora escuchamos pódcasts.","¿Se escuchaba la radio en tu casa?"],
+ ["🖊️","escribir a mano","Antes escribíamos todo a mano.","⌨️","escribir en el ordenador","Ahora escribimos en el ordenador.","¿Tenías buena letra en el colegio?"],
+ ["👨‍👩‍👧‍👦","tener muchos hijos","Antes las familias tenían muchos hijos.","👪","tener uno o dos hijos","Ahora las familias tienen uno o dos hijos.","¿Cuántos hermanos tenías? ¿Y tus abuelos?"],
+ ["👵🏠","vivir con los abuelos","Antes los abuelos vivían con la familia.","🏢","vivir solos","Ahora muchos abuelos viven solos.","¿Dónde vivían tus abuelos? ¿Los visitabas?"],
+ ["🚶","ir al colegio andando","Antes los niños iban al colegio andando.","🚗","ir al colegio en coche","Ahora muchos niños van al colegio en coche.","¿Cómo ibas al colegio?"],
+ ["💾","guardar archivos en disquetes","Antes guardábamos los archivos en disquetes.","☁️","guardar todo en la nube","Ahora guardamos todo en la nube.","¿Había ordenador en tu casa?"],
+ ["📒","tener una agenda de papel","Antes teníamos una agenda de papel.","📅","usar el calendario del móvil","Ahora usamos el calendario del móvil.","¿Tenías un diario o una agenda?"],
+ ["🧺","lavar la ropa a mano","Antes la gente lavaba la ropa a mano.","🫧","usar la lavadora","Ahora usamos la lavadora.","¿Quién hacía las tareas de casa en tu familia?"],
+ ["🍲","comer en casa todos los días","Antes comíamos en casa todos los días.","🛵","pedir comida a domicilio","Ahora pedimos comida a domicilio.","¿Quién cocinaba en tu casa? ¿Qué comías?"],
+ ["🧸","jugar con juguetes de madera","Antes los niños jugaban con juguetes de madera.","🤖","jugar con juguetes electrónicos","Ahora juegan con juguetes electrónicos.","¿Cuál era tu juguete favorito?"]
+];
+let deck=[],pos=-1,lvl=1,state="ask",pick=null;
+const card=document.getElementById("card"),see=document.getElementById("see"),task=document.getElementById("task");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function shuffle(){deck=[];PARES.forEach((_,i)=>deck.push([i,Math.random()<.5?0:1]));for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}pos=-1}
+function render(){
+ if(pos<0){card.innerHTML=`<p class="msg">Pulsa «Siguiente tarjeta» para empezar ⏳📱</p>`;see.disabled=true;return}
+ const [i,side]=deck[pos],p=PARES[i],o=side?3:0;
+ const head=`<span class="count">${pos+1} / ${deck.length}</span>`;
+ if(state==="ask"){
+  task.textContent=lvl==1?"Read the sentence. Is it from the past (antes) or from today (ahora)?":"Is it from the past (antes) or from today (ahora)? Make a sentence with the verb.";
+  card.innerHTML=`${head}<div class="pic" aria-hidden="true">${p[o]}</div>
+  <p class="big">${lvl==1?esc(p[o+2]).replace(/^(Antes|Ahora) /,"").replace(/^./,c=>c.toUpperCase()):esc(cap(p[o+1]))}${lvl==2?"<small>Antes… / Ahora…</small>":""}</p>
+  <div class="guess"><button class="g-old" data-g="0">⏳ Antes</button><button class="g-new" data-g="1">📱 Ahora</button></div>`;
+  card.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{pick=+b.dataset.g;state="show";render()});
+  see.disabled=false;
+ }else{
+  task.textContent="Compare: antes (imperfecto) and ahora (presente). Then answer the question.";
+  const r=pick===null?"":pick===side?`<p class="res ok">¡Muy bien! ✓</p>`:`<p class="res no">¡Uy! Es ${side?"de ahora":"de antes"}.</p>`;
+  card.innerHTML=`${head}${r}<div class="split">
+   <div class="side old${side==0?" pick":""}"><span class="tag">⏳ Antes</span><div class="pic" aria-hidden="true">${p[0]}</div><p>${esc(p[2])}</p></div>
+   <div class="side new${side==1?" pick":""}"><span class="tag">📱 Ahora</span><div class="pic" aria-hidden="true">${p[3]}</div><p>${esc(p[5])}</p></div></div>
+   <p class="talk"><small>¿Y tú? Ask and answer</small>${esc(p[6])}</p>`;
+  see.disabled=true;
+ }
+ card.classList.add("land");setTimeout(()=>card.classList.remove("land"),360);
+}
+document.getElementById("go").onclick=()=>{if(pos>=deck.length-1)shuffle();pos++;state="ask";pick=null;render()};
+see.onclick=()=>{pick=null;state="show";render()};
+document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;document.querySelectorAll(".lv").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+document.getElementById("full").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+shuffle();render();
+}
+</script>
+</body>
+</html>
